@@ -1,0 +1,4 @@
+<nav search_view="search" color="#1e3a8a">
+  <view name="remmap_ai_security" default="true" />
+  <view name="search" />
+</nav>

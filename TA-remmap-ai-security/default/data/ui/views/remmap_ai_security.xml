@@ -1,0 +1,52 @@
+<dashboard version="1.1">
+  <label>RemMap AI Security Overview</label>
+  <description>Unified AI, MCP, Skill, and CI security findings across RemMap scanners, NVIDIA SkillSpector SARIF 2.1.0 reports, and RemMap Threat Intelligence.</description>
+  <row>
+    <panel>
+      <title>SARIF Findings by Scanner (RemMap &amp; NVIDIA SkillSpector)</title>
+      <chart>
+        <search>
+          <query>sourcetype=remmap:sarif | stats count by scanner_tool</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Findings by Severity</title>
+      <chart>
+        <search>
+          <query>sourcetype=remmap:sarif | stats count by severity</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Recent High-Risk SARIF Findings</title>
+      <table>
+        <search>
+          <query>sourcetype=remmap:sarif | table _time scanner_vendor scanner_tool rule_id severity risk_score verdict file_path message | sort -_time</query>
+          <earliest>-24h@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>RemMap Live Threat Intelligence Feed</title>
+      <table>
+        <search>
+          <query>sourcetype=remmap:threat_feed | table _time id cve severity ecosystem summary url | sort -_time</query>
+          <earliest>-7d@h</earliest>
+          <latest>now</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</dashboard>
