@@ -1,0 +1,36 @@
+RemMap AI Security Add-on for Splunk (TA-remmap-ai-security) v0.1.1
+=====================================================================
+
+Technology Add-on that ingests:
+
+- RemMap live threat intelligence (remmap:threat_feed): HTTPS-only Python 3
+  modular input polling https://remmap.com/threats.json.
+- Unified SARIF 2.1.0 findings (remmap:sarif): normalizes SARIF 2.1.0 reports
+  from RemMap scanners and NVIDIA SkillSpector into CIM-mapped JSON events.
+
+Includes a SimpleXML dashboard (remmap_ai_security) and a high-severity saved
+alert search (disabled by default).
+
+Requirements
+------------
+Splunk Enterprise or Splunk Cloud Platform, Python 3.
+
+Installation
+------------
+1. In Splunk Web, go to Apps > Manage Apps > Install app from file.
+2. Upload TA-remmap-ai-security-0.1.1.spl and restart Splunk if prompted.
+3. Enable the remmap_threat_feed modular input under Settings > Data inputs,
+   or send SARIF events through bin/remmap_sarif_ingest.py to Splunk HEC.
+
+Changes in 0.1.1
+----------------
+- Enabled Splunkbase update checks (check_for_updates = 1).
+- Added app icons (static/appIcon*.png).
+- Set the add-on to hidden in the app list (is_visible = 0).
+
+Support and license
+-------------------
+Maintainer: RemMap <contact@remmap.com>
+Homepage: https://remmap.com/tools
+Source: https://github.com/remmapai/remmap-splunk-addon
+License: MIT

@@ -45,9 +45,13 @@ class TestSplunkAddonAppInspect(unittest.TestCase):
         app_conf = configparser.ConfigParser(interpolation=None)
         app_conf.read(APP_DIR / "default/app.conf", encoding="utf-8")
         self.assertEqual(app_conf.get("install", "is_configured"), "0")
-        self.assertEqual(app_conf.get("package", "check_for_updates"), "0")
+        self.assertEqual(app_conf.get("package", "check_for_updates"), "1")
         self.assertEqual(app_conf.get("package", "id"), "TA-remmap-ai-security")
-        self.assertIn("contact@remmap.com", app_conf.get("launcher", "author"))
+        self.assertEqual(app_conf.get("launcher", "author"), "RemMap")
+        self.assertEqual(app_conf.get("launcher", "version"), "0.1.1")
+        self.assertTrue(app_conf.get("launcher", "description").strip())
+        self.assertEqual(app_conf.get("ui", "is_visible"), "0")
+        self.assertEqual(app_conf.get("ui", "label"), "RemMap AI Security Add-on for Splunk")
 
     def test_xml_views_well_formed_and_no_inline_js(self) -> None:
         ET.fromstring(SCHEME_XML)
@@ -107,6 +111,46 @@ class TestSplunkAddonAppInspect(unittest.TestCase):
                     self.assertEqual(parts[0], "TA-remmap-ai-security")
                     self.assertFalse(any(p.startswith(".") for p in parts), f"Hidden file in .spl: {n}")
                     self.assertFalse(n.endswith(".pyc"))
+
+    def test_splunkbase_icons_readme_and_layout(self) -> None:
+        import struct
+
+        expected = {
+            "appIcon.png": (36, 36),
+            "appIcon_2x.png": (72, 72),
+            "appIconAlt.png": (36, 36),
+            "appIconAlt_2x.png": (72, 72),
+        }
+        for name, (w, h) in expected.items():
+            data = (APP_DIR / "static" / name).read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", f"{name} is not a PNG")
+            self.assertEqual(struct.unpack(">II", data[16:24]), (w, h), f"{name} wrong size")
+        self.assertTrue((APP_DIR / "metadata" / "default.meta").is_file())
+        self.assertTrue((APP_DIR / "README.md").is_file() or (APP_DIR / "README.txt").is_file())
+        self.assertFalse((APP_DIR / "local").exists())
+
+    def test_build_outputs_spl_and_targz_identical_and_modes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out = build_spl(Path(td))
+            tgz = out.with_suffix(".tar.gz")
+            self.assertEqual(out.name, "TA-remmap-ai-security-0.1.1.spl")
+            self.assertEqual(out.read_bytes(), tgz.read_bytes())
+            with tarfile.open(out, "r:gz") as tf:
+                names = set(tf.getnames())
+                for icon in ("appIcon.png", "appIcon_2x.png", "appIconAlt.png", "appIconAlt_2x.png"):
+                    self.assertIn(f"TA-remmap-ai-security/static/{icon}", names)
+                self.assertIn("TA-remmap-ai-security/README.md", names)
+                self.assertFalse(any("/local/" in n or n.endswith("/local") for n in names))
+                for m in tf.getmembers():
+                    if m.isdir():
+                        self.assertEqual(m.mode, 0o755, m.name)
+                    elif m.name.endswith(".py"):
+                        self.assertEqual(m.mode, 0o755, m.name)
+                    else:
+                        self.assertEqual(m.mode, 0o644, m.name)
+                conf = tf.extractfile("TA-remmap-ai-security/default/app.conf").read().decode()
+                self.assertRegex(conf, r"(?m)^check_for_updates\s*=\s*1\s*$")
+                self.assertRegex(conf, r"(?m)^version\s*=\s*0\.1\.1\s*$")
 
 
 if __name__ == "__main__":

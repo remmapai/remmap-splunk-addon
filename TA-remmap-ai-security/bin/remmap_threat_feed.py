@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from typing import Any
 
 DEFAULT_FEED_URL = "https://remmap.com/threats.json"
-USER_AGENT = "TA-remmap-ai-security/0.1.0 (+https://remmap.com)"
+USER_AGENT = "TA-remmap-ai-security/0.1.1 (+https://remmap.com)"
 
 SCHEME_XML = """<scheme>
   <title>RemMap AI Threat Feed</title>
