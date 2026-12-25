@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import configparser
 import json
+import re
 import sys
 import tarfile
 import tempfile
@@ -48,7 +49,7 @@ class TestSplunkAddonAppInspect(unittest.TestCase):
         self.assertEqual(app_conf.get("package", "check_for_updates"), "1")
         self.assertEqual(app_conf.get("package", "id"), "TA-remmap-ai-security")
         self.assertEqual(app_conf.get("launcher", "author"), "RemMap")
-        self.assertEqual(app_conf.get("launcher", "version"), "0.1.1")
+        self.assertEqual(app_conf.get("launcher", "version"), "0.1.2")
         self.assertTrue(app_conf.get("launcher", "description").strip())
         self.assertEqual(app_conf.get("ui", "is_visible"), "0")
         self.assertEqual(app_conf.get("ui", "label"), "RemMap AI Security Add-on for Splunk")
@@ -133,7 +134,7 @@ class TestSplunkAddonAppInspect(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out = build_spl(Path(td))
             tgz = out.with_suffix(".tar.gz")
-            self.assertEqual(out.name, "TA-remmap-ai-security-0.1.1.spl")
+            self.assertEqual(out.name, "TA-remmap-ai-security-0.1.2.spl")
             self.assertEqual(out.read_bytes(), tgz.read_bytes())
             with tarfile.open(out, "r:gz") as tf:
                 names = set(tf.getnames())
@@ -150,7 +151,26 @@ class TestSplunkAddonAppInspect(unittest.TestCase):
                         self.assertEqual(m.mode, 0o644, m.name)
                 conf = tf.extractfile("TA-remmap-ai-security/default/app.conf").read().decode()
                 self.assertRegex(conf, r"(?m)^check_for_updates\s*=\s*1\s*$")
-                self.assertRegex(conf, r"(?m)^version\s*=\s*0\.1\.1\s*$")
+                self.assertRegex(conf, r"(?m)^version\s*=\s*0\.1\.2\s*$")
+
+    def test_appinspect_cloud_requirements_0_1_2(self) -> None:
+        inputs = configparser.ConfigParser(interpolation=None)
+        inputs.read(APP_DIR / "default/inputs.conf", encoding="utf-8")
+        self.assertEqual(inputs.get("remmap_threat_feed", "python.required"), "3.13")
+
+        app_conf = configparser.ConfigParser(interpolation=None)
+        app_conf.read(APP_DIR / "default/app.conf", encoding="utf-8")
+        self.assertTrue(app_conf.has_section("id"))
+        self.assertEqual(app_conf.get("id", "name"), "TA-remmap-ai-security")
+        self.assertEqual(app_conf.get("id", "version"), "0.1.2")
+        self.assertRegex(app_conf.get("id", "version"), r"^\d+\.\d+\.\d+$")
+
+        meta = (APP_DIR / "metadata" / "default.meta").read_text(encoding="utf-8")
+        write = re.search(r"write\s*:\s*\[([^\]]*)\]", meta)
+        self.assertIsNotNone(write)
+        roles = {r.strip() for r in write.group(1).split(",")}
+        self.assertIn("admin", roles)
+        self.assertIn("sc_admin", roles)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-RemMap AI Security Add-on for Splunk (TA-remmap-ai-security) v0.1.1
+RemMap AI Security Add-on for Splunk (TA-remmap-ai-security) v0.1.2
 =====================================================================
 
 Technology Add-on that ingests:
@@ -18,9 +18,15 @@ Splunk Enterprise or Splunk Cloud Platform, Python 3.
 Installation
 ------------
 1. In Splunk Web, go to Apps > Manage Apps > Install app from file.
-2. Upload TA-remmap-ai-security-0.1.1.spl and restart Splunk if prompted.
+2. Upload TA-remmap-ai-security-0.1.2.spl and restart Splunk if prompted.
 3. Enable the remmap_threat_feed modular input under Settings > Data inputs,
    or send SARIF events through bin/remmap_sarif_ingest.py to Splunk HEC.
+
+Changes in 0.1.2
+----------------
+- Set python.required = 3.13 on the remmap_threat_feed modular input.
+- Added the [id] stanza (name, version) to default/app.conf.
+- Granted sc_admin write access alongside admin in metadata/default.meta.
 
 Changes in 0.1.1
 ----------------
