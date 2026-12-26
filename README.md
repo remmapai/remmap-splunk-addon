@@ -7,7 +7,7 @@ Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-a
 - **RemMap Live Threat Intelligence (`remmap:threat_feed`):** HTTPS-only Python 3 modular input polling `https://remmap.com/threats.json`.
 - **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (`remmap-skill-scan`, `remmap-ci-audit`, `remmap-mcp-scan`, `remmap-a2a-audit`, `remmap-k8s-iac-audit`) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
 - **Built-in SimpleXML Dashboard:** `remmap_ai_security.xml` (Splunk Cloud compliant, zero inline JS/HTML) plus a ready-to-enable high-severity saved alert search.
-- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 12 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
+- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 15 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
 
 ## Installation
 

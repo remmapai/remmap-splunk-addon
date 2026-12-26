@@ -29,6 +29,9 @@ NOTICE_NAMES = {
     "RemMap::Net_Unexpected_BGP_Peer",
     "RemMap::Cloud_IMDSv1_Credential_Access",
     "RemMap::Cred_Plaintext_API_Key_HTTP",
+    "RemMap::AOF_Tool_Family_Burst",
+    "RemMap::AOF_AI_Platform_Exploit_Probe",
+    "RemMap::AOF_Framework_Artifact",
 }
 ZEEK_SOURCETYPES = ("remmap:zeek:ai_protocol", "remmap:zeek:llm_egress", "remmap:zeek:notice")
 BANNED_PUBLIC_TERMS = re.compile(r"\b(lane[ -]?[12]|chief of staff|grokbuilds|badlands|internal phase)\b", re.IGNORECASE)
@@ -113,9 +116,9 @@ class TestSplunkZeekExpansion(unittest.TestCase):
 
     def test_correlation_searches(self) -> None:
         ss = read_conf(DEFAULT / "savedsearches.conf")
-        new = [s for s in ss.sections() if s.startswith(("RemMap Zeek - ", "RemMap Cloud - "))]
+        new = [s for s in ss.sections() if s.startswith(("RemMap Zeek - ", "RemMap Cloud - ", "RemMap AOF - "))]
         self.assertGreaterEqual(len(new), 10)
-        self.assertLessEqual(len(new), 12)
+        self.assertLessEqual(len(new), 15)
         blob = ""
         for name in new:
             sec = ss[name]
@@ -177,10 +180,10 @@ class TestSplunkZeekExpansion(unittest.TestCase):
             self.assertIn(name, et.sections())
             self.assertIn(f"eventtype={name}", tags.sections())
 
-    def test_version_0_2_0(self) -> None:
+    def test_version_0_2_1(self) -> None:
         app = read_conf(DEFAULT / "app.conf")
-        self.assertEqual(app["launcher"]["version"], "0.2.0")
-        self.assertEqual(app["id"]["version"], "0.2.0")
+        self.assertEqual(app["launcher"]["version"], "0.2.1")
+        self.assertEqual(app["id"]["version"], "0.2.1")
 
     def test_public_hygiene(self) -> None:
         for f in list(DEFAULT.rglob("*")) + [ROOT / "README.md", APP_DIR / "README.md"]:
