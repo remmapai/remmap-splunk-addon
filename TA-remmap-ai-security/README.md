@@ -1,4 +1,4 @@
-RemMap AI Security Add-on for Splunk (TA-remmap-ai-security) v0.1.2
+RemMap AI Security Add-on for Splunk (TA-remmap-ai-security) v0.2.0
 =====================================================================
 
 Technology Add-on that ingests:
@@ -10,6 +10,9 @@ Technology Add-on that ingests:
 
 Includes a SimpleXML dashboard (remmap_ai_security) and a high-severity saved
 alert search (disabled by default).
+Version 0.2.0 adds Zeek AI and network security sourcetypes,
+correlation searches (disabled by default), and a second dashboard
+(remmap_zeek_ai_security).
 
 Requirements
 ------------
@@ -18,9 +21,17 @@ Splunk Enterprise or Splunk Cloud Platform, Python 3.
 Installation
 ------------
 1. In Splunk Web, go to Apps > Manage Apps > Install app from file.
-2. Upload TA-remmap-ai-security-0.1.2.spl and restart Splunk if prompted.
+2. Upload TA-remmap-ai-security-0.2.0.spl and restart Splunk if prompted.
 3. Enable the remmap_threat_feed modular input under Settings > Data inputs,
    or send SARIF events through bin/remmap_sarif_ingest.py to Splunk HEC.
+
+Changes in 0.2.0
+----------------
+- Added sourcetypes remmap:zeek:ai_protocol, remmap:zeek:llm_egress, and
+  remmap:zeek:notice with CIM field aliases for RemMap Zeek AI Security JSON logs.
+- Added 12 correlation searches for RemMap Zeek notices and cloud IAM /
+  Kubernetes privilege grants. All are disabled by default.
+- Added the remmap_zeek_ai_security SimpleXML dashboard and navigation entry.
 
 Changes in 0.1.2
 ----------------

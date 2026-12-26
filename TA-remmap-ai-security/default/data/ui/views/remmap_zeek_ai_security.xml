@@ -1,0 +1,106 @@
+<dashboard version="1.1">
+  <label>RemMap Zeek AI and Network Security</label>
+  <description>AI/MCP protocol activity, shadow-AI LLM egress by provider, DNS tunneling and unauthorized DoH, cloud metadata and plaintext credential notices, BGP and legacy management notices, and cloud IAM, Kubernetes, and OSPF changes.</description>
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="time_tok" searchWhenChanged="true">
+      <label>Time range</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>AI/MCP Protocol Activity by Protocol and Transport</title>
+      <chart>
+        <search>
+          <query>sourcetype="remmap:zeek:ai_protocol" | stats count by protocol, transport</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Shadow-AI LLM Egress by Provider</title>
+      <chart>
+        <search>
+          <query>sourcetype="remmap:zeek:llm_egress" | stats count by provider, approved</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>MCP and A2A Sessions</title>
+      <table>
+        <search>
+          <query>sourcetype="remmap:zeek:ai_protocol" | table _time src dest host uri protocol transport http_method jsonrpc_method mcp_protocol_version | sort -_time</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>DNS Tunneling and Unauthorized DoH Notices</title>
+      <table>
+        <search>
+          <query>sourcetype="remmap:zeek:notice" (note="RemMap::DNS_High_Entropy_Label" OR note="RemMap::DNS_TXT_Tunnel_Burst" OR note="RemMap::DNS_Subdomain_Cardinality_Spike" OR note="RemMap::DNS_Unauthorized_DoH") | table _time src dest note msg | sort -_time</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+      </table>
+    </panel>
+    <panel>
+      <title>Cloud IMDS and Plaintext Credential Notices</title>
+      <table>
+        <search>
+          <query>sourcetype="remmap:zeek:notice" (note="RemMap::Cloud_IMDSv1_Credential_Access" OR note="RemMap::Cred_Plaintext_API_Key_HTTP") | table _time src dest note msg | sort -_time</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>RemMap Notices by Type</title>
+      <chart>
+        <search>
+          <query>sourcetype="remmap:zeek:notice" note="RemMap::*" | stats count by note</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>BGP Peers and Plaintext SNMP or Telnet Management</title>
+      <table>
+        <search>
+          <query>sourcetype="remmap:zeek:notice" (note="RemMap::Net_Unexpected_BGP_Peer" OR note="RemMap::Net_Plaintext_SNMP" OR note="RemMap::Net_Telnet_Management") | table _time src dest note msg | sort -_time</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Cloud IAM Policy Changes, Kubernetes RBAC Changes, and OSPF Adjacency Events</title>
+      <table>
+        <search>
+          <query>(sourcetype="aws:cloudtrail" eventSource=iam.amazonaws.com (eventName=Attach*Policy OR eventName=Put*Policy OR eventName=CreatePolicy OR eventName=CreatePolicyVersion)) OR (sourcetype="kube:audit*" objectRef.resource IN (clusterrolebindings, rolebindings, clusterroles)) OR (OSPF (ADJCHG OR neighbor OR authentication)) | table _time sourcetype user src eventName verb objectRef.resource _raw | sort -_time</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+      </table>
+    </panel>
+  </row>
+</dashboard>

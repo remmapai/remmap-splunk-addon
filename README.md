@@ -2,21 +2,101 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-ai-security` v0.1.2) that ingests:
+Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-ai-security` v0.2.0) that ingests:
 
 - **RemMap Live Threat Intelligence (`remmap:threat_feed`):** HTTPS-only Python 3 modular input polling `https://remmap.com/threats.json`.
 - **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (`remmap-skill-scan`, `remmap-ci-audit`, `remmap-mcp-scan`, `remmap-a2a-audit`, `remmap-k8s-iac-audit`) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
 - **Built-in SimpleXML Dashboard:** `remmap_ai_security.xml` (Splunk Cloud compliant, zero inline JS/HTML) plus a ready-to-enable high-severity saved alert search.
+- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 12 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
 
 ## Installation
 
-1. Download `TA-remmap-ai-security-0.1.2.spl` from [GitHub Releases](https://github.com/remmapai/remmap-splunk-addon/releases/tag/v0.1.2) (or build with `python3 scripts/build_spl.py`).
-2. In Splunk Web, go to **Apps -> Manage Apps -> Install app from file** and upload `TA-remmap-ai-security-0.1.2.spl`.
+1. Download `TA-remmap-ai-security-0.2.0.spl` (or the identical `TA-remmap-ai-security-0.2.0.tar.gz`) from [GitHub Releases](https://github.com/remmapai/remmap-splunk-addon/releases/tag/v0.2.0), or build with `python3 scripts/build_spl.py`.
+2. In Splunk Web, go to **Apps -> Manage Apps -> Install app from file** and upload `TA-remmap-ai-security-0.2.0.spl`.
 3. Enable the `remmap_threat_feed` modular input or pipe SARIF 2.1.0 reports through `bin/remmap_sarif_ingest.py` to Splunk HEC / monitored NDJSON.
 
 ```bash
 python3 TA-remmap-ai-security/bin/remmap_sarif_ingest.py remmap-skill-scan.sarif skillspector.sarif -o sarif-events.ndjson
 ```
+
+## Zeek AI and Network Security (v0.2.0)
+
+### Sourcetypes
+
+Enable JSON output on the Zeek sensor that loads the package:
+
+```zeek
+@load remmap-zeek-ai-security
+redef LogAscii::use_json = T;
+```
+
+Monitor the JSON log files with these sourcetypes (Settings -> Add Data -> Monitor, or your forwarder `inputs.conf`):
+
+| Zeek log | Sourcetype | CIM alignment |
+| --- | --- | --- |
+| `remmap_ai_protocol.log` | `remmap:zeek:ai_protocol` | Network Traffic: `src`, `dest`, `src_ip`, `dest_ip`, `src_port`, `dest_port`, `app`, `transport` |
+| `remmap_llm_egress.log` | `remmap:zeek:llm_egress` | Network Traffic / Web: `src`, `dest`, `dest_name` (domain), `app` (provider) |
+| `notice.log` | `remmap:zeek:notice` | Intrusion Detection: `signature` (note), `signature_id`, `signature_message` (msg), `src`, `dest` |
+
+Example forwarder input:
+
+```ini
+[monitor:///opt/zeek/logs/current/remmap_ai_protocol.log]
+sourcetype = remmap:zeek:ai_protocol
+index = zeek
+
+[monitor:///opt/zeek/logs/current/remmap_llm_egress.log]
+sourcetype = remmap:zeek:llm_egress
+index = zeek
+
+[monitor:///opt/zeek/logs/current/notice.log]
+sourcetype = remmap:zeek:notice
+index = zeek
+```
+
+Zeek JSON logs flatten connection fields as `id.orig_h`, `id.orig_p`, `id.resp_h`, and `id.resp_p`. The add-on aliases them to CIM fields. Notice events also carry `src` and `dest`; the add-on fills `src` and `dest` from the connection fields when Zeek omits them.
+
+### Correlation searches
+
+All correlation searches are **disabled by default** so an install does not schedule alerts until you enable them. After tuning the Zeek allowlists, enable the searches you want under **Settings -> Searches, reports, and alerts** (filter by `RemMap`). Each search includes MITRE ATT&CK annotations in `action.correlationsearch.annotations`.
+
+| Saved search | Signal |
+| --- | --- |
+| RemMap Zeek - MCP Traffic Over Unencrypted HTTP | `RemMap::MCP_Unencrypted_HTTP` |
+| RemMap Zeek - Internal Host Contacting External MCP Endpoint | `RemMap::MCP_External_Endpoint` |
+| RemMap Zeek - External A2A Agent Card Discovery | `RemMap::A2A_External_Discovery` |
+| RemMap Zeek - A2A Task Sent Over Plaintext HTTP | `RemMap::A2A_Unencrypted_Task` |
+| RemMap Zeek - Shadow-AI LLM API Burst Egress | `RemMap::Shadow_AI_Burst_Egress`, enriched with unapproved providers from `remmap:zeek:llm_egress` |
+| RemMap Zeek - DNS Tunneling Indicators | `RemMap::DNS_High_Entropy_Label`, `RemMap::DNS_TXT_Tunnel_Burst`, `RemMap::DNS_Subdomain_Cardinality_Spike` |
+| RemMap Zeek - Unauthorized DNS-over-HTTPS Resolver | `RemMap::DNS_Unauthorized_DoH` |
+| RemMap Zeek - Unexpected BGP Peer Session | `RemMap::Net_Unexpected_BGP_Peer` |
+| RemMap Zeek - Plaintext SNMPv1-v2c or Telnet Management | `RemMap::Net_Plaintext_SNMP`, `RemMap::Net_Telnet_Management` |
+| RemMap Zeek - Cloud Instance Metadata Credential Access | `RemMap::Cloud_IMDSv1_Credential_Access` |
+| RemMap Zeek - Plaintext API Key in Unencrypted HTTP | `RemMap::Cred_Plaintext_API_Key_HTTP` |
+| RemMap Cloud - IAM Wildcard or Administrator Privilege Grant | AWS CloudTrail IAM policy changes and Kubernetes `cluster-admin` bindings |
+
+The Zeek notice searches also match `sourcetype="zeek:notice"` and `sourcetype="bro:notice:json"` so existing Zeek JSON notice inputs are covered.
+
+### Dashboard
+
+Open **RemMap Zeek AI and Network Security** (`remmap_zeek_ai_security`) from the add-on navigation. Panels cover:
+
+- AI/MCP protocol activity by protocol and transport, plus recent MCP and A2A sessions
+- Shadow-AI LLM egress by provider and approval state
+- DNS tunneling and unauthorized DoH notices
+- Cloud IMDS and plaintext credential notices
+- RemMap notices by type
+- BGP peer and plaintext SNMP/Telnet management notices
+- Cloud IAM policy changes, Kubernetes RBAC changes, and OSPF adjacency events
+
+## Validation
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 scripts/build_spl.py
+```
+
+Tests check strict `.conf` parsing, duplicate stanza names, SPL balance, MITRE annotations, disabled-by-default searches, SimpleXML well-formedness, AppInspect layout requirements, and package contents.
 
 ## Contact & License
 

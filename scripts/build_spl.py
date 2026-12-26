@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APP_DIR = ROOT / "TA-remmap-ai-security"
 DIST_DIR = ROOT / "dist"
 APP_ID = "TA-remmap-ai-security"
-VERSION = "0.1.2"
+VERSION = "0.2.0"
 
 EXCLUDED_DIRS = {"local", "__pycache__"}
 
