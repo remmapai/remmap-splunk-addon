@@ -5,7 +5,7 @@
 Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-ai-security` v0.2.0) that ingests:
 
 - **RemMap Live Threat Intelligence (`remmap:threat_feed`):** HTTPS-only Python 3 modular input polling `https://remmap.com/threats.json`.
-- **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (`remmap-skill-scan`, `remmap-ci-audit`, `remmap-mcp-scan`, `remmap-a2a-audit`, `remmap-k8s-iac-audit`) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
+- **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (the flagship [remmap](https://github.com/remmapai/remmap) CLI, which consolidates the earlier standalone scanners) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
 - **Built-in SimpleXML Dashboard:** `remmap_ai_security.xml` (Splunk Cloud compliant, zero inline JS/HTML) plus a ready-to-enable high-severity saved alert search.
 - **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 15 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
 
@@ -16,7 +16,7 @@ Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-a
 3. Enable the `remmap_threat_feed` modular input or pipe SARIF 2.1.0 reports through `bin/remmap_sarif_ingest.py` to Splunk HEC / monitored NDJSON.
 
 ```bash
-python3 TA-remmap-ai-security/bin/remmap_sarif_ingest.py remmap-skill-scan.sarif skillspector.sarif -o sarif-events.ndjson
+python3 TA-remmap-ai-security/bin/remmap_sarif_ingest.py remmap.sarif skillspector.sarif -o sarif-events.ndjson
 ```
 
 ## Zeek AI and Network Security (v0.2.0)
@@ -88,6 +88,23 @@ Open **RemMap Zeek AI and Network Security** (`remmap_zeek_ai_security`) from th
 - RemMap notices by type
 - BGP peer and plaintext SNMP/Telnet management notices
 - Cloud IAM policy changes, Kubernetes RBAC changes, and OSPF adjacency events
+
+## Using with flagship remmap 0.14.0
+
+Flagship [remmap](https://github.com/remmapai/remmap) v0.14.0 provides 864 built-in rules across 9 modules and writes findings natively as SARIF 2.1.0, OCSF 1.3.0, ECS, CEF, and LEEF.
+
+```bash
+# SARIF 2.1.0 findings for bin/remmap_sarif_ingest.py
+remmap scan . --format sarif --output remmap.sarif
+
+# Local-only Splunk Universal Forwarder inputs.conf / props.conf for remmap events
+remmap siem splunk
+
+# Optional local host watch events (off by default), written to a local file only
+remmap watch --once -f ocsf --out /var/log/remmap/watch.jsonl
+```
+
+remmap does not forward events over the network. Your existing Splunk forwarder or HEC pipeline tails the local files.
 
 ## Validation
 
