@@ -7,7 +7,7 @@ Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-a
 - **RemMap Live Threat Intelligence (`remmap:threat_feed`):** HTTPS-only Python 3 modular input polling `https://remmap.com/threats.json`.
 - **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (the flagship [remmap](https://github.com/remmapai/remmap) CLI, which consolidates the earlier standalone scanners) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
 - **Built-in SimpleXML Dashboard:** `remmap_ai_security.xml` (Splunk Cloud compliant, zero inline JS/HTML) plus a ready-to-enable high-severity saved alert search.
-- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 50 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
+- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 54 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
 
 ## Installation
 
@@ -205,5 +205,24 @@ For runtime environment transmission, record an event with `service.type` set to
 For ARTEX resource names, normalize HTTP requests with `event.action` = `http_request` and `url.path`; file events with `event.action` = `file_creation` or `file_modification` and `file.path`; and account events with `event.action` = `account_creation` or `authentication` and `user.name`. Review these alerts together with surrounding activity.
 
 Examples are in `tests/fixtures/mcp_startup_artex.json`.
+
+The new saved searches are disabled by default.
+
+## Agent Execution, Gateway Authentication, and Model Serving
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| Agent Framework Runs Generated Code Without Isolation | [A2A030](https://remmap.com/tools#rule-a2a030) | `RemMap::FrameworkLocalCodeExecution` |
+| LiteLLM Allows Unverified Requests During Database Outage | [GWY007](https://remmap.com/tools#rule-gwy007) | `RemMap::LitellmRuntimeAuthFailOpen` |
+| Ollama Starts with Universal Browser Origin Access | [MDL043](https://remmap.com/tools#rule-mdl043) | `RemMap::OllamaRuntimeWildcardOrigins` |
+| vLLM Starts with Automatic Prefix Caching Disabled | [OPT028](https://remmap.com/tools#rule-opt028) | `RemMap::VllmRuntimePrefixCacheDisabled` |
+
+Normalize process creation events with `event.action` set to `process_creation` or `process_start` and record the command in `process.command_line`. For AutoGen scripts, set `labels.parent_service` to `ai-agent` only for processes started directly by an AI agent outside its sandbox. For LangChain, emit `event.action` = `tool_invocation` with `service.type` = `ai-agent` and the tool name in `labels.tool_name`. Restrict access to process command logs and remove secret values and generated program content before forwarding them.
+
+For Sigma, Splunk, and Elastic, store AutoGen warnings, LiteLLM authentication warnings, and Ollama startup configuration lines in `message`. For Wazuh and Zeek, forward those lines as plain text or as a JSON object containing `message`. Collect service logs directly from the corresponding services rather than from user prompts or request bodies.
+
+The vLLM prefix caching event is a low-severity optimization signal, not a security incident.
+
+Examples are in `tests/fixtures/serving_runtime.json`.
 
 The new saved searches are disabled by default.

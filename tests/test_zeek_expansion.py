@@ -125,7 +125,7 @@ class TestSplunkZeekExpansion(unittest.TestCase):
         ss = read_conf(DEFAULT / "savedsearches.conf")
         new = [s for s in ss.sections() if s.startswith(("RemMap Zeek - ", "RemMap Cloud - ", "RemMap AOF - ", "RemMap Agent Security - "))]
         self.assertGreaterEqual(len(new), 10)
-        self.assertLessEqual(len(new), 50)
+        self.assertLessEqual(len(new), 54)
         blob = ""
         for name in new:
             sec = ss[name]
@@ -138,7 +138,11 @@ class TestSplunkZeekExpansion(unittest.TestCase):
             self.assertIn("| stats", spl)
             self.assertNotRegex(spl, r"\|\s*(delete|outputlookup|collect|sendemail|script)\b")
             annotations = json.loads(sec["action.correlationsearch.annotations"])
-            self.assertTrue(annotations["mitre_attack"])
+            if name == "RemMap Agent Security - vLLM Starts with Automatic Prefix Caching Disabled":
+                self.assertEqual(annotations["mitre_attack"], [], "Optimization-only search must not claim an attack mapping")
+                self.assertIn("optimization", sec["search"].lower() + sec["description"].lower())
+            else:
+                self.assertTrue(annotations["mitre_attack"])
             for t in annotations["mitre_attack"]:
                 self.assertRegex(t, r"^T\d{4}(\.\d{3})?$")
             self.assertTrue(sec["description"].strip())
