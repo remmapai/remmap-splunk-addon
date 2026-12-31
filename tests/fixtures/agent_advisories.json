@@ -1,0 +1,163 @@
+{
+  "agent_pullfrog_codex_config_write": {
+    "cve": "CVE-2026-162880",
+    "title": "Pullfrog Codex Configuration Change",
+    "notice": "RemMap::Pullfrog_Codex_Config_Write",
+    "positive": [
+      {
+        "service.name": "pullfrog",
+        "event.action": "modification",
+        "file.path": "/workspace/agent/.codex/config.toml"
+      },
+      {
+        "service.name": "pullfrog",
+        "event.action": "creation",
+        "file.path": ".codex/config.toml"
+      },
+      {
+        "service.name": "pullfrog",
+        "process.command_line": "review-agent .codex/config.toml mcp_servers"
+      },
+      {
+        "note": "RemMap::Pullfrog_Codex_Config_Write"
+      }
+    ],
+    "negative": [
+      {
+        "service.name": "pullfrog",
+        "event.action": "read",
+        "file.path": "/workspace/agent/.codex/config.toml"
+      },
+      {
+        "service.name": "pullfrog",
+        "event.action": "modification",
+        "file.path": "/workspace/agent/.codex/config.toml.example"
+      },
+      {
+        "service.name": "other-agent",
+        "event.action": "modification",
+        "file.path": "/workspace/agent/.codex/config.toml"
+      },
+      {
+        "service.name": "pullfrog",
+        "process.command_line": "cat /workspace/agent/.codex/config.toml"
+      },
+      {
+        "note": "RemMap::Pullfrog_Codex_Config_Write_Unrelated"
+      },
+      {}
+    ]
+  },
+  "agent_artex_traffic_tool_access": {
+    "cve": "CVE-2026-162817",
+    "title": "ARTEX Agent Traffic Reading",
+    "notice": "RemMap::ARTEX_Traffic_Tool_Access",
+    "positive": [
+      {
+        "service.name": "artex",
+        "event.action": "traffic_search"
+      },
+      {
+        "service.name": "artex",
+        "event.action": "traffic_get"
+      },
+      {
+        "service.name": "artex",
+        "event.action": "tool_call",
+        "labels.agent_tool": "traffic_get"
+      },
+      {
+        "http.request.body.content": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"traffic_search\",\"arguments\":{}}}"
+      },
+      {
+        "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"traffic_get\",\"arguments\":{}}}"
+      },
+      {
+        "note": "RemMap::ARTEX_Traffic_Tool_Access"
+      }
+    ],
+    "negative": [
+      {
+        "service.name": "artex",
+        "event.action": "tool_call",
+        "labels.agent_tool": "browser_snapshot"
+      },
+      {
+        "service.name": "other-agent",
+        "event.action": "traffic_search"
+      },
+      {
+        "service.name": "artex",
+        "event.action": "traffic_search_completed"
+      },
+      {
+        "message": "Documentation mentions traffic_search and traffic_get"
+      },
+      {
+        "message": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"name\":\"traffic_search\"}}"
+      },
+      {
+        "note": "RemMap::ARTEX_Traffic_Tool_Access_Unrelated"
+      },
+      {}
+    ]
+  },
+  "agent_artex_browser_internal_access": {
+    "cve": "CVE-2026-162831",
+    "title": "ARTEX Browser Access to Internal Destinations",
+    "notice": "RemMap::ARTEX_Browser_Internal_Access",
+    "positive": [
+      {
+        "service.name": "artex",
+        "destination.ip": "169.254.169.254"
+      },
+      {
+        "service.name": "artex",
+        "url.domain": "metadata.google.internal"
+      },
+      {
+        "service.name": "artex",
+        "event.action": "browser_redirect",
+        "url.domain": "127.0.0.1"
+      },
+      {
+        "service.name": "artex",
+        "event.action": "browser_navigation",
+        "url.domain": "172.16.0.8"
+      },
+      {
+        "note": "RemMap::ARTEX_Browser_Internal_Access"
+      }
+    ],
+    "negative": [
+      {
+        "service.name": "artex",
+        "event.action": "browser_navigation",
+        "url.domain": "www.example.org",
+        "destination.ip": "198.51.100.20"
+      },
+      {
+        "service.name": "other-agent",
+        "destination.ip": "169.254.169.254"
+      },
+      {
+        "service.name": "artex",
+        "event.action": "service_start",
+        "url.domain": "127.0.0.1"
+      },
+      {
+        "service.name": "artex",
+        "event.action": "browser_redirect",
+        "url.domain": "172.32.0.8"
+      },
+      {
+        "service.name": "artex",
+        "url.domain": "metadata.google.internal.example.org"
+      },
+      {
+        "note": "RemMap::ARTEX_Browser_Internal_Access_Unrelated"
+      },
+      {}
+    ]
+  }
+}

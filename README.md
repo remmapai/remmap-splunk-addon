@@ -133,3 +133,21 @@ Tests check strict `.conf` parsing, duplicate stanza names, SPL balance, MITRE a
 Seven agent security detections cover RemMap MCP001 (credentials), MCP032 (remote browser control), MCP033 (lethal trifecta), A2A025–A2A027 (email-to-agent pipelines), A2A028 (unverified agent identity), and A2A029 (review-only subagents). The seventh detects MCP calls to `browser_run_code_unsafe` and `shell_send`, based on CVE-2026-162819 and CVE-2026-162835 in the RemMap threat feed. Each detection also matches the corresponding `remmap-zeek-ai-security` notice.
 
 Forward native scan or watch output with sourcetype `remmap:ocsf:json` or `remmap:jsonl`, or forward normalized SARIF with `remmap:sarif`. The new saved searches are disabled by default; enable them after tuning.
+
+## Agent Configuration, Traffic Isolation, and Browser Detections
+
+These detections cover pullfrog Codex configuration changes, ARTEX cross-task traffic disclosure, and ARTEX shared-browser SSRF. Review the events before taking action.
+
+| Detection | Advisory | Zeek notice |
+| --- | --- | --- |
+| Pullfrog Codex Configuration Change | [CVE-2026-162880](https://www.cve.org/CVERecord?id=CVE-2026-162880) | `RemMap::Pullfrog_Codex_Config_Write` |
+| ARTEX Agent Traffic Reading | [CVE-2026-162817](https://www.cve.org/CVERecord?id=CVE-2026-162817) | `RemMap::ARTEX_Traffic_Tool_Access` |
+| ARTEX Browser Access to Internal Destinations | [CVE-2026-162831](https://www.cve.org/CVERecord?id=CVE-2026-162831) | `RemMap::ARTEX_Browser_Internal_Access` |
+
+Forward structured agent audit logs and set `service.name` to `pullfrog` or `artex` according to the originating agent. Normalize the following events at the collector:
+
+- Pullfrog file creation or modification: set `event.action` to `creation`, `modification`, or `file_write`, and record `file.path`. Agent commands in `process.command_line` are also checked for references to both `.codex/config.toml` and `mcp_servers`.
+- ARTEX traffic tools: set `event.action` to `traffic_search` or `traffic_get`, or set `event.action` to `tool_call` and `labels.agent_tool` to the tool name. MCP calls to these tools are also covered. Traffic-tool alerts are hunting leads; compare the calling task against the owner of the returned records.
+- ARTEX internal access: record the destination in `destination.ip` or `url.domain`. For browser events, set `event.action` to `browser_navigation` or `browser_redirect` and record the final destination or redirect target host in `url.domain`.
+
+The three new saved searches are disabled by default. Enable them after configuring ingestion. Positive and negative fixtures are in `tests/fixtures/agent_advisories.json`.
