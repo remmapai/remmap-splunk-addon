@@ -1,4 +1,4 @@
-RemMap AI Security Add-on for Splunk (TA-remmap-ai-security) v0.3.0
+RemMap AI Security Add-on for Splunk (TA-remmap-ai-security) v0.3.1
 =====================================================================
 
 Technology Add-on that ingests:
@@ -21,9 +21,15 @@ Splunk Enterprise or Splunk Cloud Platform, Python 3.
 Installation
 ------------
 1. In Splunk Web, go to Apps > Manage Apps > Install app from file.
-2. Upload TA-remmap-ai-security-0.3.0.spl and restart Splunk if prompted.
+2. Upload TA-remmap-ai-security-0.3.1.spl and restart Splunk if prompted.
 3. Enable the remmap_threat_feed modular input under Settings > Data inputs,
    or send SARIF events through bin/remmap_sarif_ingest.py to Splunk HEC.
+
+Changes in 0.3.1
+----------------
+- Added detections for MCP protocol migration findings, external transmission
+  of environment values, and ARTEX step-marked resources.
+  New correlation searches are disabled by default.
 
 Changes in 0.3.0
 ----------------

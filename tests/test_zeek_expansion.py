@@ -125,7 +125,7 @@ class TestSplunkZeekExpansion(unittest.TestCase):
         ss = read_conf(DEFAULT / "savedsearches.conf")
         new = [s for s in ss.sections() if s.startswith(("RemMap Zeek - ", "RemMap Cloud - ", "RemMap AOF - ", "RemMap Agent Security - "))]
         self.assertGreaterEqual(len(new), 10)
-        self.assertLessEqual(len(new), 46)
+        self.assertLessEqual(len(new), 50)
         blob = ""
         for name in new:
             sec = ss[name]
@@ -187,10 +187,10 @@ class TestSplunkZeekExpansion(unittest.TestCase):
             self.assertIn(name, et.sections())
             self.assertIn(f"eventtype={name}", tags.sections())
 
-    def test_version_0_3_0(self) -> None:
+    def test_version_0_3_1(self) -> None:
         app = read_conf(DEFAULT / "app.conf")
-        self.assertEqual(app["launcher"]["version"], "0.3.0")
-        self.assertEqual(app["id"]["version"], "0.3.0")
+        self.assertEqual(app["launcher"]["version"], "0.3.1")
+        self.assertEqual(app["id"]["version"], "0.3.1")
 
     def test_public_hygiene(self) -> None:
         for f in list(DEFAULT.rglob("*")) + [ROOT / "README.md", APP_DIR / "README.md"]:
