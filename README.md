@@ -7,7 +7,7 @@ Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-a
 - **RemMap Live Threat Intelligence (`remmap:threat_feed`):** HTTPS-only Python 3 modular input polling `https://remmap.com/threats.json`.
 - **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (the flagship [remmap](https://github.com/remmapai/remmap) CLI, which consolidates the earlier standalone scanners) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
 - **Built-in SimpleXML Dashboard:** `remmap_ai_security.xml` (Splunk Cloud compliant, zero inline JS/HTML) plus a ready-to-enable high-severity saved alert search.
-- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 16 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
+- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 23 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
 
 ## Installation
 
@@ -121,3 +121,9 @@ Tests check strict `.conf` parsing, duplicate stanza names, SPL balance, MITRE a
 - Maintainer: RemMap (`contact@remmap.com`)
 - Homepage: https://remmap.com/tools
 - License: MIT
+
+## RemMap Agent Security Findings
+
+Seven agent security detections cover RemMap MCP001 (credentials), MCP032 (remote browser control), MCP033 (lethal trifecta), A2A025–A2A027 (email-to-agent pipelines), A2A028 (unverified agent identity), and A2A029 (review-only subagents). The seventh detects MCP calls to `browser_run_code_unsafe` and `shell_send`, based on CVE-2026-162819 and CVE-2026-162835 in the RemMap threat feed. Each detection also matches the corresponding `remmap-zeek-ai-security` notice.
+
+Forward native scan or watch output with sourcetype `remmap:ocsf:json` or `remmap:jsonl`, or forward normalized SARIF with `remmap:sarif`. The new saved searches are disabled by default; enable them after tuning.

@@ -15,6 +15,13 @@ APP_DIR = ROOT / "TA-remmap-ai-security"
 DEFAULT = APP_DIR / "default"
 
 NOTICE_NAMES = {
+    "RemMap::MCP_Launch_Credentials",
+    "RemMap::MCP_Remote_Browser_Control",
+    "RemMap::MCP_Lethal_Trifecta",
+    "RemMap::A2A_Email_Agent_Risk",
+    "RemMap::A2A_Unverified_Agent_Identity",
+    "RemMap::A2A_Review_Subagent_Privileges",
+    "RemMap::MCP_Risky_Tool_Invocation",
     "RemMap::MCP_Unencrypted_HTTP",
     "RemMap::MCP_External_Endpoint",
     "RemMap::A2A_External_Discovery",
@@ -116,9 +123,9 @@ class TestSplunkZeekExpansion(unittest.TestCase):
 
     def test_correlation_searches(self) -> None:
         ss = read_conf(DEFAULT / "savedsearches.conf")
-        new = [s for s in ss.sections() if s.startswith(("RemMap Zeek - ", "RemMap Cloud - ", "RemMap AOF - "))]
+        new = [s for s in ss.sections() if s.startswith(("RemMap Zeek - ", "RemMap Cloud - ", "RemMap AOF - ", "RemMap Agent Security - "))]
         self.assertGreaterEqual(len(new), 10)
-        self.assertLessEqual(len(new), 16)
+        self.assertLessEqual(len(new), 23)
         blob = ""
         for name in new:
             sec = ss[name]
