@@ -45,6 +45,11 @@ Changes in 0.1.1
 - Added app icons (static/appIcon*.png).
 - Set the add-on to hidden in the app list (is_visible = 0).
 
+Changes on 2026-12-31
+---------------------
+- Added a high-severity saved search for ARTEX, AntiFox, and ScopeWeaver
+  HTTP User-Agents (disabled by default). Now 16 correlation searches.
+
 Support and license
 -------------------
 Maintainer: RemMap <contact@remmap.com>

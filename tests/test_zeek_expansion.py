@@ -118,7 +118,7 @@ class TestSplunkZeekExpansion(unittest.TestCase):
         ss = read_conf(DEFAULT / "savedsearches.conf")
         new = [s for s in ss.sections() if s.startswith(("RemMap Zeek - ", "RemMap Cloud - ", "RemMap AOF - "))]
         self.assertGreaterEqual(len(new), 10)
-        self.assertLessEqual(len(new), 15)
+        self.assertLessEqual(len(new), 16)
         blob = ""
         for name in new:
             sec = ss[name]
