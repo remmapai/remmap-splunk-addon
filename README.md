@@ -7,7 +7,7 @@ Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-a
 - **RemMap Live Threat Intelligence (`remmap:threat_feed`):** HTTPS-only Python 3 modular input polling `https://remmap.com/threats.json`.
 - **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (the flagship [remmap](https://github.com/remmapai/remmap) CLI, which consolidates the earlier standalone scanners) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
 - **Built-in SimpleXML Dashboard:** `remmap_ai_security.xml` (Splunk Cloud compliant, zero inline JS/HTML) plus a ready-to-enable high-severity saved alert search.
-- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 23 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
+- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 27 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
 
 ## Installation
 
@@ -75,6 +75,12 @@ All correlation searches are **disabled by default** so an install does not sche
 | RemMap Zeek - Plaintext API Key in Unencrypted HTTP | `RemMap::Cred_Plaintext_API_Key_HTTP` |
 | RemMap Cloud - IAM Wildcard or Administrator Privilege Grant | AWS CloudTrail IAM policy changes and Kubernetes `cluster-admin` bindings |
 | RemMap AOF - ARTEX, AntiFox, or ScopeWeaver User-Agent | Default ARTEX, AntiFox, and ScopeWeaver HTTP User-Agents (high severity) |
+| RemMap AOF - ARTEX Self-Declared Assessment User-Agent | ARTEX Self-Declared Assessment User-Agent (low severity) |
+| RemMap AOF - ARTEX Run Marker in Browser User-Agent | ARTEX Run Marker in Browser User-Agent (medium severity) |
+| RemMap AOF - ARTEX Docker API and Chained Connection User-Agent | ARTEX Docker API and Chained Connection User-Agent (high severity) |
+| RemMap AOF - ARTEX User-Agent Request to Docker API Port | ARTEX User-Agent Request to Docker API Port (critical severity) |
+
+ARTEX-Assessment/1.0 is an opt-in label. Treat it as a claim to verify against the approved test schedule, not as proof of authorization. All ARTEX indicators are investigative leads. Splunk extracts the existing User-Agent fields; the Docker API port search also reads destination port or Host header fields.
 
 The Zeek notice searches also match `sourcetype="zeek:notice"` and `sourcetype="bro:notice:json"` so existing Zeek JSON notice inputs are covered.
 

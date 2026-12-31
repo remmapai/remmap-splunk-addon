@@ -47,6 +47,8 @@ Changes in 0.1.1
 
 Changes on 2026-12-31
 ---------------------
+- Added four ARTEX searches for assessment, browser, and Docker-related
+  User-Agents, including Docker API ports. Now 27 correlation searches.
 - Added a high-severity saved search for ARTEX, AntiFox, and ScopeWeaver
   HTTP User-Agents (disabled by default). Now 16 correlation searches.
 
