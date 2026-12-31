@@ -187,10 +187,10 @@ class TestSplunkZeekExpansion(unittest.TestCase):
             self.assertIn(name, et.sections())
             self.assertIn(f"eventtype={name}", tags.sections())
 
-    def test_version_0_2_1(self) -> None:
+    def test_version_0_3_0(self) -> None:
         app = read_conf(DEFAULT / "app.conf")
-        self.assertEqual(app["launcher"]["version"], "0.2.1")
-        self.assertEqual(app["id"]["version"], "0.2.1")
+        self.assertEqual(app["launcher"]["version"], "0.3.0")
+        self.assertEqual(app["id"]["version"], "0.3.0")
 
     def test_public_hygiene(self) -> None:
         for f in list(DEFAULT.rglob("*")) + [ROOT / "README.md", APP_DIR / "README.md"]:
