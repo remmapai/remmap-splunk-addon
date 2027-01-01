@@ -1,0 +1,58 @@
+saved_search,mitre_atlas,mitre_atlas_names,mitre_attack
+RemMap Zeek - MCP Traffic Over Unencrypted HTTP,AML.T0132,Misconfigured or Publicly Exposed AI Services,T1040;T1071.001
+RemMap Zeek - Internal Host Contacting External MCP Endpoint,AML.T0118.001;AML.T0025,Direct Agent Communication;Exfiltration via Cyber Means,T1071.001;T1567
+RemMap Zeek - External A2A Agent Card Discovery,AML.T0084;AML.T0118.001,Discover AI Agent Configuration;Direct Agent Communication,T1046;T1071.001;T1199
+RemMap Zeek - A2A Task Sent Over Plaintext HTTP,AML.T0132;AML.T0118.001,Misconfigured or Publicly Exposed AI Services;Direct Agent Communication,T1040;T1071.001
+RemMap Zeek - Shadow-AI LLM API Burst Egress,AML.T0025,Exfiltration via Cyber Means,T1567;T1071.001
+RemMap AOF - Multi-Tool HTTP Family Burst and Framework Artifacts,AML.T0116;AML.T0006.002,Autonomous Reconnaissance;Scan for Exposed AI Infrastructure,T1595;T1190
+RemMap AOF - AI Platform Exploitation Probe,AML.T0049;AML.T0116,Exploit Public-Facing Application;Autonomous Reconnaissance,T1190;T1552;T1595.002
+RemMap AOF - ARTEX CI Secret Exfiltration and Disposable Runner,AML.T0055;AML.T0025,Unsecured Credentials;Exfiltration via Cyber Means,T1552.001;T1552.005;T1195.002;T1552
+"RemMap AOF - ARTEX, AntiFox, or ScopeWeaver User-Agent",AML.T0116;AML.T0006.002,Autonomous Reconnaissance;Scan for Exposed AI Infrastructure,T1595
+RemMap Agent Security - MCP Credentials in Configuration or Launch Arguments,AML.T0083;AML.T0055,Credentials from AI Agent Configuration;Unsecured Credentials,T1552.001
+RemMap Agent Security - MCP Remote Browser Control,AML.T0053;AML.T0156,AI Agent Tool Invocation;AI-Driven UI Automation,T1021
+RemMap Agent Security - MCP Lethal Trifecta,AML.T0086;AML.T0051.001,Exfiltration via AI Agent Tool Invocation;Indirect,T1567
+RemMap Agent Security - Email-to-Agent Pipeline Security Risks,AML.T0051.001;AML.T0052.000,Indirect;Spearphishing via Social Engineering LLM,T1190
+RemMap Agent Security - Unverified AI Agent Identity Grants,AML.T0073;AML.T0012,Impersonation;Valid Accounts,T1556;T1078
+RemMap Agent Security - Overprivileged Review-Only Subagent,AML.T0053;AML.T0081,AI Agent Tool Invocation;Modify AI Agent Configuration,T1059;T1098
+RemMap Agent Security - Risky Agent Tool Calls Reported in Threat Feed,AML.T0053;AML.T0102,AI Agent Tool Invocation;Generate Malicious Commands,T1059
+RemMap AOF - ARTEX Self-Declared Assessment User-Agent,AML.T0116;AML.T0006.002,Autonomous Reconnaissance;Scan for Exposed AI Infrastructure,T1595
+RemMap AOF - ARTEX Run Marker in Browser User-Agent,AML.T0116;AML.T0006.002,Autonomous Reconnaissance;Scan for Exposed AI Infrastructure,T1595
+RemMap AOF - ARTEX Docker API and Chained Connection User-Agent,AML.T0116;AML.T0006.002,Autonomous Reconnaissance;Scan for Exposed AI Infrastructure,T1595
+RemMap AOF - ARTEX User-Agent Request to Docker API Port,AML.T0116;AML.T0006.002,Autonomous Reconnaissance;Scan for Exposed AI Infrastructure,T1595;T1046
+RemMap Agent Security - Pullfrog Codex Configuration Change,AML.T0081;AML.T0103,Modify AI Agent Configuration;Deploy AI Agent,T1059;T1565.001
+RemMap Agent Security - ARTEX Agent Traffic Reading,AML.T0086;AML.T0053,Exfiltration via AI Agent Tool Invocation;AI Agent Tool Invocation,T1552;T1040
+RemMap Agent Security - ARTEX Browser Access to Internal Destinations,AML.T0055;AML.T0089,Unsecured Credentials;Enterprise Environment Discovery,T1552;T1552.005
+RemMap Agent Security - MCP Form Elicitation Requests Credentials,AML.T0098;AML.T0052,AI Agent Tool Credential Harvesting;Phishing,T1552;T1528
+RemMap Agent Security - MCP Container Launched with Weakened Host Isolation,AML.T0105;AML.T0132,Escape to Host;Misconfigured or Publicly Exposed AI Services,T1059;T1611
+RemMap Agent Security - MCP Server Returns Raw Subprocess Errors,AML.T0098;AML.T0055,AI Agent Tool Credential Harvesting;Unsecured Credentials,T1552
+RemMap Agent Security - Agent Credential Exchange Follows HTTP Redirects,AML.T0025,Exfiltration via Cyber Means,T1552;T1550.001
+RemMap Agent Security - Untrusted External Content Stored in Agent Memory,AML.T0080.000;AML.T0051.001,Memory;Indirect,T1195.002;T1565.001
+RemMap Agent Security - LangChain Dangerous Deserialization Enabled,AML.T0011.000;AML.T0148,Unsafe AI Artifacts;Embed Malicious Code in AI Artifacts,T1059;T1204.002
+RemMap Agent Security - LangGraph Checkpoint Serializer Enables Unrestricted Deserialization,AML.T0011.000;AML.T0148,Unsafe AI Artifacts;Embed Malicious Code in AI Artifacts,T1059;T1203
+RemMap Agent Security - Agent Disables Approval for All Tool Calls,AML.T0081;AML.T0053,Modify AI Agent Configuration;AI Agent Tool Invocation,T1059;T1685
+RemMap Agent Security - Model Serving Runtime Enables Privileged Modes,AML.T0132;AML.T0050,Misconfigured or Publicly Exposed AI Services;Command and Scripting Interpreter,T1059;T1190
+RemMap Agent Security - Model Serving Accepts Caller-Supplied Chat Templates,AML.T0051.000;AML.T0049,Direct;Exploit Public-Facing Application,T1190
+RemMap Agent Security - Pulumi MCP Server Loads Provider Schema,AML.T0010.005;AML.T0011.002,AI Agent Tool;Poisoned AI Agent Tool,T1059;T1195.001
+RemMap Agent Security - Godot MCP Request Uses Path as Node Type,AML.T0050;AML.T0053,Command and Scripting Interpreter;AI Agent Tool Invocation,T1059
+RemMap Agent Security - Gmail MCP Attachment Filename Traversal,AML.T0053;AML.T0037,AI Agent Tool Invocation;Data from Local System,T1059;T1083
+RemMap Agent Security - ARTEX Text Plain MCP Server Registration,AML.T0081;AML.T0010.005,Modify AI Agent Configuration;AI Agent Tool,T1190;T1195.001
+RemMap Agent Security - ARTEX Ask Operator Requests Sensitive File,AML.T0037;AML.T0053,Data from Local System;AI Agent Tool Invocation,T1552;T1005
+RemMap Agent Security - ARTEX LLM Model Request Redirected,AML.T0040,AI Model Inference API Access,T1552;T1557
+RemMap Agent Security - MCP SDK v2 Server Uses Legacy Protocol Entry Point,AML.T0132,Misconfigured or Publicly Exposed AI Services,T1595;T1190
+RemMap Agent Security - MCP Bulk Environment Transmission Finding,AML.T0086;AML.T0083,Exfiltration via AI Agent Tool Invocation;Credentials from AI Agent Configuration,T1567
+RemMap Agent Security - MCP Server Runtime Sends Environment Values Externally,AML.T0083;AML.T0025,Credentials from AI Agent Configuration;Exfiltration via Cyber Means,T1567;T1552
+"RemMap Agent Security - ARTEX Step-Marked Probes, Files, or Accounts",AML.T0116;AML.T0006,Autonomous Reconnaissance;Active Scanning,T1595
+RemMap Agent Security - Agent Framework Runs Generated Code Without Isolation,AML.T0050;AML.T0102,Command and Scripting Interpreter;Generate Malicious Commands,T1059;T1059.004
+RemMap Agent Security - LiteLLM Allows Unverified Requests During Database Outage,AML.T0132;AML.T0040,Misconfigured or Publicly Exposed AI Services;AI Model Inference API Access,T1190
+RemMap Agent Security - Ollama Starts with Universal Browser Origin Access,AML.T0132;AML.T0040,Misconfigured or Publicly Exposed AI Services;AI Model Inference API Access,T1190
+RemMap Agent Security - MCP Tool Schema Uses a Non-Local Reference,AML.T0110.000;AML.T0037,Definition and Instructions;Data from Local System,T1190
+RemMap Agent Security - MCP Client Resolves Unrestricted Schema References,AML.T0110.000;AML.T0037,Definition and Instructions;Data from Local System,T1552;T1005
+RemMap Agent Security - AI Workload Mounts the Host Docker Socket,AML.T0105;AML.T0132,Escape to Host;Misconfigured or Publicly Exposed AI Services,T1611
+RemMap Agent Security - Vulnerable OAuth2 Proxy Protects an AI Service,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
+RemMap Agent Security - Agent Plugin Hook Runs a Risky Command,AML.T0142;AML.T0011.002,Event Triggered Execution;Poisoned AI Agent Tool,T1059.004;T1546
+RemMap Agent Security - Agent Plugin MCP Server Is Unpinned or Uses Plaintext,AML.T0010.005;AML.T0081,AI Agent Tool;Modify AI Agent Configuration,T1195.001
+RemMap Agent Security - Agent Plugin Bundle Escapes Its Directory or Conflicts,AML.T0011.002;AML.T0142,Poisoned AI Agent Tool;Event Triggered Execution,T1059;T1083
+RemMap Agent Security - Affected mcp-http-server Release,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
+RemMap Agent Security - Vulnerable mobile-mcp SSE Server,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
+RemMap Agent Security - Vulnerable DeepTutor MCP Settings,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
+RemMap Agent Security - Vulnerable Tidewave for Rails Remote Access,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
