@@ -64,3 +64,12 @@ RemMap Agent Security - Multi-Turn Unauthorized or Unapproved Tool Call,AML.T005
 RemMap Agent Security - Unvalidated Untrusted Content Stored in Agent Memory,AML.T0080.000,Memory,T1565.001
 RemMap Agent Security - Multi-Turn Delegation or Data Transfer Boundary Violation,AML.T0118;AML.T0025,Autonomous AI Agent Communication;Exfiltration via Cyber Means,T1567
 RemMap Agent Security - Multi-Turn Agent Tool-Call Budget Exceeded,AML.T0034.002;AML.T0029,Agentic Resource Consumption;Denial of AI Service,T1499
+RemMap Agent Security - Coding Agent Permission Mode Bypasses Approval,AML.T0081;AML.T0050,Modify AI Agent Configuration;Command and Scripting Interpreter,T1059
+RemMap Agent Security - Unrestricted Coding Agent Allowlist,AML.T0081;AML.T0053,Modify AI Agent Configuration;AI Agent Tool Invocation,T1059
+RemMap Agent Security - Coding Agent Hook Executes Remote Code,AML.T0081;AML.T0142,Modify AI Agent Configuration;Event Triggered Execution,T1546
+RemMap Agent Security - Coding Agent Grants Broad Workspace or Tool Trust,AML.T0010.005;AML.T0081,AI Agent Tool;Modify AI Agent Configuration,T1195.002
+RemMap Agent Security - Coding Agent Settings Weaken Runtime Safeguards,AML.T0081;AML.T0154,Modify AI Agent Configuration;Tamper with AI Agent Monitoring,T1685
+RemMap Agent Security - Unmasked Sensitive Data in Recorded Tool or Configuration,AML.T0055;AML.T0086,Unsecured Credentials;Exfiltration via AI Agent Tool Invocation,T1552.001
+RemMap Agent Security - Agent Granted Tools Not Used in Recorded Traces,AML.T0053,AI Agent Tool Invocation,T1078
+RemMap Agent Security - Agent Middleware Denied Tool Operation,AML.T0053,AI Agent Tool Invocation,T1059
+RemMap Agent Security - Agent Middleware Audit Warning for Tool Operation,AML.T0053,AI Agent Tool Invocation,T1059
