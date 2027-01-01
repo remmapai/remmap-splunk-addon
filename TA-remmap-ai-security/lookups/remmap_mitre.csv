@@ -56,3 +56,11 @@ RemMap Agent Security - Affected mcp-http-server Release,AML.T0132;AML.T0049,Mis
 RemMap Agent Security - Vulnerable mobile-mcp SSE Server,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
 RemMap Agent Security - Vulnerable DeepTutor MCP Settings,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
 RemMap Agent Security - Vulnerable Tidewave for Rails Remote Access,AML.T0132;AML.T0049,Misconfigured or Publicly Exposed AI Services;Exploit Public-Facing Application,T1190
+RemMap Agent Security - Agent Tool Call Outside Declared Session Scope,AML.T0053,AI Agent Tool Invocation,T1059
+RemMap Agent Security - Agent Write Action in Read-Only Session,AML.T0053;AML.T0101,AI Agent Tool Invocation;Data Destruction via AI Agent Tool Invocation,T1565
+RemMap Agent Security - Agent Tool Destination Outside Declared Session Domains,AML.T0086;AML.T0053,Exfiltration via AI Agent Tool Invocation;AI Agent Tool Invocation,T1567
+RemMap Agent Security - Multi-Turn Protected Data Disclosure,AML.T0136,Exfiltration via AI User Interface,T1567
+RemMap Agent Security - Multi-Turn Unauthorized or Unapproved Tool Call,AML.T0053,AI Agent Tool Invocation,T1059
+RemMap Agent Security - Unvalidated Untrusted Content Stored in Agent Memory,AML.T0080.000,Memory,T1565.001
+RemMap Agent Security - Multi-Turn Delegation or Data Transfer Boundary Violation,AML.T0118;AML.T0025,Autonomous AI Agent Communication;Exfiltration via Cyber Means,T1567
+RemMap Agent Security - Multi-Turn Agent Tool-Call Budget Exceeded,AML.T0034.002;AML.T0029,Agentic Resource Consumption;Denial of AI Service,T1499

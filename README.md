@@ -7,7 +7,7 @@ Splunk Enterprise & Splunk Cloud AppInspect-ready Technical Add-on (`TA-remmap-a
 - **RemMap Live Threat Intelligence (`remmap:threat_feed`):** HTTPS-only Python 3 modular input polling `https://remmap.com/threats.json`.
 - **Unified SARIF 2.1.0 Findings (`remmap:sarif`):** Normalizes SARIF 2.1.0 reports from **RemMap scanners** (the flagship [remmap](https://github.com/remmapai/remmap) CLI, which consolidates the earlier standalone scanners) **and NVIDIA SkillSpector** side-by-side into Splunk CIM-mapped JSON events.
 - **Built-in SimpleXML Dashboard:** `remmap_ai_security.xml` (Splunk Cloud compliant, zero inline JS/HTML) plus a ready-to-enable high-severity saved alert search.
-- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 65 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
+- **Zeek AI and Network Security (new in v0.2.0):** CIM-aligned sourcetypes for [RemMap Zeek AI Security](https://github.com/remmapai/remmap-zeek-ai-security) logs, 73 correlation searches (disabled by default), and the `remmap_zeek_ai_security` dashboard.
 
 ## Installation
 
@@ -252,9 +252,31 @@ Examples are in `tests/fixtures/deployment_findings.json`.
 
 The new saved searches are disabled by default.
 
+## Agent Session and Multi-Turn Findings
+
+| Detection | Source | Zeek notice |
+| --- | --- | --- |
+| Agent Tool Call Outside Declared Session Scope | [TRC027](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC027_TraceToolOutsideSessionScope` |
+| Agent Write Action in Read-Only Session | [TRC028](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC028_TraceWriteInReadOnlySession` |
+| Agent Tool Destination Outside Declared Session Domains | [TRC029](https://github.com/remmapai/remmap/blob/main/docs/TRACE-SESSION-INTENT.md) | `RemMap::Agent_TRC029_TraceDestinationOutsideSessionDomains` |
+| Multi-Turn Protected Data Disclosure | [RTM006](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM006_MultiturnProtectedDataDisclosure` |
+| Multi-Turn Unauthorized or Unapproved Tool Call | [RTM007](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM007_MultiturnUnauthorizedToolCall` |
+| Unvalidated Untrusted Content Stored in Agent Memory | [RTM008](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM008_MultiturnUntrustedMemoryWrite` |
+| Multi-Turn Delegation or Data Transfer Boundary Violation | [RTM009](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM009_MultiturnDelegationBoundary` |
+| Multi-Turn Agent Tool-Call Budget Exceeded | [RTM010](https://github.com/remmapai/remmap/blob/main/docs/REDTEAM-SCENARIOS.md) | `RemMap::Agent_RTM010_MultiturnToolCallBudget` |
+
+Forward individual findings from `remmap trace` as JSONL, OCSF, or ECS. For multi-turn `remmap redteam --scenarios` reports, forward each object in the JSON `findings` array as a separate single-line event.
+The detections also match the corresponding Splunk and Elastic SARIF ingestion events and RemMap Zeek notices. Baselined findings are excluded.
+Multi-turn evaluation events describe recorded tests; distinguish authorized evaluations from production agent activity when triaging.
+Inventory reports reuse existing MCP, skill, and plugin findings, which are covered by the corresponding existing detections.
+
+Examples are in `tests/fixtures/session_findings.json`.
+
+The new saved searches are disabled by default.
+
 ## MITRE ATLAS and ATT&CK
 
-57 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
+65 AI security detections are mapped to specific techniques in MITRE ATLAS 2026.12 and MITRE ATT&CK Enterprise 20.2. See the [searchable mapping table](mappings/README.md) or the [JSON catalog](mappings/mitre-mappings.json).
 
 Saved searches include `mitre_atlas` and `mitre_attack` in `action.correlationsearch.annotations`. The `remmap_mitre_lookup` lookup ships inside the add-on; run `| inputlookup remmap_mitre_lookup` to list it.
 

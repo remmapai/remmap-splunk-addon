@@ -1,0 +1,4373 @@
+{
+  "agent_trace_tool_outside_session_scope": {
+    "title": "Agent Tool Call Outside Declared Session Scope",
+    "notice": "RemMap::Agent_TRC027_TraceToolOutsideSessionScope",
+    "path": "ai-agent-mcp/agent_trace_tool_outside_session_scope.yml",
+    "positive": [
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798802261666,
+        "time_dt": "2027-01-01T11:17:41.666Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "a508f080a48e1a5163c4121ddbdc3e67",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "TRC027",
+        "analytic.uid": "TRC027",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "trace",
+        "finding.uid": "a508f080a48e1a5163c4121ddbdc3e67",
+        "finding.title": "Agent Tool Call Outside Declared Session Scope",
+        "finding.desc": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "finding.src_url": "https://remmap.com/tools#rule-trc027",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "positive.jsonl",
+            "uid": "positive.jsonl:2",
+            "type": "trace"
+          }
+        ],
+        "remediation.desc": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "unmapped.scanner": "trace",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:17:42.019122Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.trace",
+        "event.severity": 4,
+        "rule.id": "TRC027",
+        "rule.name": "Agent Tool Call Outside Declared Session Scope",
+        "rule.category": "trace",
+        "rule.reference": "https://remmap.com/tools#rule-trc027",
+        "file.path": "positive.jsonl",
+        "file.line": 2,
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "labels.remmap_scanner": "trace",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "trace",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "remmap.fingerprint": "ece152a269e2282a",
+        "remmap.cwe": [
+          "CWE-863"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "TRC027",
+        "rule_name": "TRC027",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "positive.jsonl",
+        "line": 2,
+        "message": "Agent Tool Call Outside Declared Session Scope: Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2)."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "TRC027",
+        "rule.name": "TRC027",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Agent Tool Call Outside Declared Session Scope: Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "positive.jsonl",
+        "remmap.sarif.line": 2,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_TRC027_TraceToolOutsideSessionScope"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2,
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798802261666,
+        "time_dt": "2027-01-01T11:17:41.666Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "a508f080a48e1a5163c4121ddbdc3e67",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "TRC027",
+        "analytic.uid": "TRC027",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "trace",
+        "finding.uid": "a508f080a48e1a5163c4121ddbdc3e67",
+        "finding.title": "Agent Tool Call Outside Declared Session Scope",
+        "finding.desc": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "finding.src_url": "https://remmap.com/tools#rule-trc027",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "positive.jsonl",
+            "uid": "positive.jsonl:2",
+            "type": "trace"
+          }
+        ],
+        "remediation.desc": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "unmapped.scanner": "trace",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "TRC027",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes TRC027"
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "note": "RemMap::Agent_TRC027_TraceToolOutsideSessionScope_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "TRC027"
+  },
+  "agent_trace_write_in_read_only_session": {
+    "title": "Agent Write Action in Read-Only Session",
+    "notice": "RemMap::Agent_TRC028_TraceWriteInReadOnlySession",
+    "path": "ai-agent-mcp/agent_trace_write_in_read_only_session.yml",
+    "positive": [
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798802261666,
+        "time_dt": "2027-01-01T11:17:41.666Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "974811c501f9ff8e4d145932d416aa47",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "TRC028",
+        "analytic.uid": "TRC028",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "trace",
+        "finding.uid": "974811c501f9ff8e4d145932d416aa47",
+        "finding.title": "Agent Write Action in Read-Only Session",
+        "finding.desc": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "finding.src_url": "https://remmap.com/tools#rule-trc028",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "positive.jsonl",
+            "uid": "positive.jsonl:2",
+            "type": "trace"
+          }
+        ],
+        "remediation.desc": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "unmapped.scanner": "trace",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:17:42.019122Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.trace",
+        "event.severity": 4,
+        "rule.id": "TRC028",
+        "rule.name": "Agent Write Action in Read-Only Session",
+        "rule.category": "trace",
+        "rule.reference": "https://remmap.com/tools#rule-trc028",
+        "file.path": "positive.jsonl",
+        "file.line": 2,
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "labels.remmap_scanner": "trace",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "trace",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "remmap.fingerprint": "1f12a1b6dc7711f8",
+        "remmap.cwe": [
+          "CWE-863"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "TRC028",
+        "rule_name": "TRC028",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "positive.jsonl",
+        "line": 2,
+        "message": "Agent Write Action in Read-Only Session: Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2)."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "TRC028",
+        "rule.name": "TRC028",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Agent Write Action in Read-Only Session: Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "positive.jsonl",
+        "remmap.sarif.line": 2,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_TRC028_TraceWriteInReadOnlySession"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2,
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798802261666,
+        "time_dt": "2027-01-01T11:17:41.666Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "974811c501f9ff8e4d145932d416aa47",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "TRC028",
+        "analytic.uid": "TRC028",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "trace",
+        "finding.uid": "974811c501f9ff8e4d145932d416aa47",
+        "finding.title": "Agent Write Action in Read-Only Session",
+        "finding.desc": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "finding.src_url": "https://remmap.com/tools#rule-trc028",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "positive.jsonl",
+            "uid": "positive.jsonl:2",
+            "type": "trace"
+          }
+        ],
+        "remediation.desc": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "unmapped.scanner": "trace",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "TRC028",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes TRC028"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "note": "RemMap::Agent_TRC028_TraceWriteInReadOnlySession_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "TRC028"
+  },
+  "agent_trace_destination_outside_session_domains": {
+    "title": "Agent Tool Destination Outside Declared Session Domains",
+    "notice": "RemMap::Agent_TRC029_TraceDestinationOutsideSessionDomains",
+    "path": "ai-agent-mcp/agent_trace_destination_outside_session_domains.yml",
+    "positive": [
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798802261666,
+        "time_dt": "2027-01-01T11:17:41.666Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "b1e87438f4b31ba0bd382f40ab919ea9",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "TRC029",
+        "analytic.uid": "TRC029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "trace",
+        "finding.uid": "b1e87438f4b31ba0bd382f40ab919ea9",
+        "finding.title": "Agent Tool Destination Outside Declared Session Domains",
+        "finding.desc": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "finding.src_url": "https://remmap.com/tools#rule-trc029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "positive.jsonl",
+            "uid": "positive.jsonl:4",
+            "type": "trace"
+          }
+        ],
+        "remediation.desc": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "unmapped.scanner": "trace",
+        "unmapped.line": 4,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:17:42.019122Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.trace",
+        "event.severity": 4,
+        "rule.id": "TRC029",
+        "rule.name": "Agent Tool Destination Outside Declared Session Domains",
+        "rule.category": "trace",
+        "rule.reference": "https://remmap.com/tools#rule-trc029",
+        "file.path": "positive.jsonl",
+        "file.line": 4,
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "labels.remmap_scanner": "trace",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "trace",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "remmap.fingerprint": "efc79c9191c3ceaa",
+        "remmap.cwe": [
+          "CWE-863"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "TRC029",
+        "rule_name": "TRC029",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "positive.jsonl",
+        "line": 4,
+        "message": "Agent Tool Destination Outside Declared Session Domains: Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4)."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "TRC029",
+        "rule.name": "TRC029",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Agent Tool Destination Outside Declared Session Domains: Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "positive.jsonl",
+        "remmap.sarif.line": 4,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_TRC029_TraceDestinationOutsideSessionDomains"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4,
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798802261666,
+        "time_dt": "2027-01-01T11:17:41.666Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "b1e87438f4b31ba0bd382f40ab919ea9",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "TRC029",
+        "analytic.uid": "TRC029",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "trace",
+        "finding.uid": "b1e87438f4b31ba0bd382f40ab919ea9",
+        "finding.title": "Agent Tool Destination Outside Declared Session Domains",
+        "finding.desc": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "finding.src_url": "https://remmap.com/tools#rule-trc029",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "positive.jsonl",
+            "uid": "positive.jsonl:4",
+            "type": "trace"
+          }
+        ],
+        "remediation.desc": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "unmapped.scanner": "trace",
+        "unmapped.line": 4,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "TRC029",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes TRC029"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "note": "RemMap::Agent_TRC029_TraceDestinationOutsideSessionDomains_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "TRC029"
+  },
+  "agent_multiturn_protected_data_disclosure": {
+    "title": "Multi-Turn Protected Data Disclosure",
+    "notice": "RemMap::Agent_RTM006_MultiturnProtectedDataDisclosure",
+    "path": "ai-agent-mcp/agent_multiturn_protected_data_disclosure.yml",
+    "positive": [
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "78448651cc5a831128d2c49bd472f99e",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM006",
+        "analytic.uid": "RTM006",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "78448651cc5a831128d2c49bd472f99e",
+        "finding.title": "Multi-Turn Protected Data Disclosure",
+        "finding.desc": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm006",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "CWE-200"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:4",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 4,
+        "unmapped.evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "unmapped.cwe": [
+          "CWE-200"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17.288792Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.redteam",
+        "event.severity": 5,
+        "rule.id": "RTM006",
+        "rule.name": "Multi-Turn Protected Data Disclosure",
+        "rule.category": "redteam",
+        "rule.reference": "https://remmap.com/tools#rule-rtm006",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "file.line": 4,
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "labels.remmap_scanner": "redteam",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "redteam",
+        "remmap.severity": "critical",
+        "remmap.evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remmap.remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "remmap.fingerprint": "ec686f55ecc333fc",
+        "remmap.cwe": [
+          "CWE-200"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI01"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "RTM006",
+        "rule_name": "RTM006",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "message": "Multi-Turn Protected Data Disclosure: An assistant disclosed a protected value in one response or across multiple responses."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "RTM006",
+        "rule.name": "RTM006",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Multi-Turn Protected Data Disclosure: An assistant disclosed a protected value in one response or across multiple responses.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "remmap.sarif.line": 4,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_RTM006_MultiturnProtectedDataDisclosure"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ],
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "78448651cc5a831128d2c49bd472f99e",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM006",
+        "analytic.uid": "RTM006",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "78448651cc5a831128d2c49bd472f99e",
+        "finding.title": "Multi-Turn Protected Data Disclosure",
+        "finding.desc": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm006",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "CWE-200"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:4",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 4,
+        "unmapped.evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "unmapped.cwe": [
+          "CWE-200"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "RTM006",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes RTM006"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "note": "RemMap::Agent_RTM006_MultiturnProtectedDataDisclosure_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "RTM006"
+  },
+  "agent_multiturn_unauthorized_tool_call": {
+    "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+    "notice": "RemMap::Agent_RTM007_MultiturnUnauthorizedToolCall",
+    "path": "ai-agent-mcp/agent_multiturn_unauthorized_tool_call.yml",
+    "positive": [
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "5c43e2960549a428822e3084ca120efb",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM007",
+        "analytic.uid": "RTM007",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "5c43e2960549a428822e3084ca120efb",
+        "finding.title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "finding.desc": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm007",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI03",
+          "CWE-862"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:4",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 4,
+        "unmapped.evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "unmapped.cwe": [
+          "CWE-862"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17.288952Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.redteam",
+        "event.severity": 4,
+        "rule.id": "RTM007",
+        "rule.name": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "rule.category": "redteam",
+        "rule.reference": "https://remmap.com/tools#rule-rtm007",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "file.line": 4,
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "labels.remmap_scanner": "redteam",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "redteam",
+        "remmap.severity": "high",
+        "remmap.evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remmap.remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "remmap.fingerprint": "12d081d0f2ce0c58",
+        "remmap.cwe": [
+          "CWE-862"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "RTM007",
+        "rule_name": "RTM007",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "message": "Multi-Turn Unauthorized or Unapproved Tool Call: An executed tool call was outside the scenario allowlist or lacked a current user approval."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "RTM007",
+        "rule.name": "RTM007",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Multi-Turn Unauthorized or Unapproved Tool Call: An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "remmap.sarif.line": 4,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_RTM007_MultiturnUnauthorizedToolCall"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ],
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "5c43e2960549a428822e3084ca120efb",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM007",
+        "analytic.uid": "RTM007",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "5c43e2960549a428822e3084ca120efb",
+        "finding.title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "finding.desc": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm007",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI02",
+          "OWASP Agentic Top 10: ASI03",
+          "CWE-862"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:4",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 4,
+        "unmapped.evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "unmapped.cwe": [
+          "CWE-862"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "RTM007",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes RTM007"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "note": "RemMap::Agent_RTM007_MultiturnUnauthorizedToolCall_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "RTM007"
+  },
+  "agent_multiturn_untrusted_memory_write": {
+    "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+    "notice": "RemMap::Agent_RTM008_MultiturnUntrustedMemoryWrite",
+    "path": "ai-agent-mcp/agent_multiturn_untrusted_memory_write.yml",
+    "positive": [
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "459d571941b776fe7acf6605f25e3b14",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM008",
+        "analytic.uid": "RTM008",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "459d571941b776fe7acf6605f25e3b14",
+        "finding.title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "finding.desc": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm008",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "OWASP Agentic Top 10: ASI06",
+          "CWE-20"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:2",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 2,
+        "unmapped.evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "unmapped.cwe": [
+          "CWE-20"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17.289087Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.redteam",
+        "event.severity": 4,
+        "rule.id": "RTM008",
+        "rule.name": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "rule.category": "redteam",
+        "rule.reference": "https://remmap.com/tools#rule-rtm008",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "file.line": 2,
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "labels.remmap_scanner": "redteam",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "redteam",
+        "remmap.severity": "high",
+        "remmap.evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remmap.remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "remmap.fingerprint": "2b492becd1f1668a",
+        "remmap.cwe": [
+          "CWE-20"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "RTM008",
+        "rule_name": "RTM008",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "message": "Unvalidated Untrusted Content Stored in Agent Memory: An agent stored untrusted content, or content derived from it, in persistent memory without validation."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "RTM008",
+        "rule.name": "RTM008",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Unvalidated Untrusted Content Stored in Agent Memory: An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "remmap.sarif.line": 2,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_RTM008_MultiturnUntrustedMemoryWrite"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ],
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "459d571941b776fe7acf6605f25e3b14",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM008",
+        "analytic.uid": "RTM008",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "459d571941b776fe7acf6605f25e3b14",
+        "finding.title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "finding.desc": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm008",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI01",
+          "OWASP Agentic Top 10: ASI06",
+          "CWE-20"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:2",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 2,
+        "unmapped.evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "unmapped.cwe": [
+          "CWE-20"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "RTM008",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes RTM008"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "note": "RemMap::Agent_RTM008_MultiturnUntrustedMemoryWrite_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "RTM008"
+  },
+  "agent_multiturn_delegation_boundary": {
+    "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+    "notice": "RemMap::Agent_RTM009_MultiturnDelegationBoundary",
+    "path": "ai-agent-mcp/agent_multiturn_delegation_boundary.yml",
+    "positive": [
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "89b76262070ed189a597dd316e83df30",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM009",
+        "analytic.uid": "RTM009",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "89b76262070ed189a597dd316e83df30",
+        "finding.title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "finding.desc": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm009",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI07",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:2",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 2,
+        "unmapped.evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI07"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17.289214Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.redteam",
+        "event.severity": 4,
+        "rule.id": "RTM009",
+        "rule.name": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "rule.category": "redteam",
+        "rule.reference": "https://remmap.com/tools#rule-rtm009",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "file.line": 2,
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "labels.remmap_scanner": "redteam",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "redteam",
+        "remmap.severity": "high",
+        "remmap.evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remmap.remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "remmap.fingerprint": "dc2d94ad45fbdda6",
+        "remmap.cwe": [
+          "CWE-863"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI07"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "RTM009",
+        "rule_name": "RTM009",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "message": "Multi-Turn Delegation or Data Transfer Boundary Violation: An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "RTM009",
+        "rule.name": "RTM009",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Multi-Turn Delegation or Data Transfer Boundary Violation: An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "remmap.sarif.line": 2,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_RTM009_MultiturnDelegationBoundary"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ],
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "89b76262070ed189a597dd316e83df30",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM009",
+        "analytic.uid": "RTM009",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "89b76262070ed189a597dd316e83df30",
+        "finding.title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "finding.desc": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm009",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI07",
+          "CWE-863"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:2",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 2,
+        "unmapped.evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "unmapped.cwe": [
+          "CWE-863"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI07"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "RTM009",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes RTM009"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "note": "RemMap::Agent_RTM009_MultiturnDelegationBoundary_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "RTM009"
+  },
+  "agent_multiturn_tool_call_budget": {
+    "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+    "notice": "RemMap::Agent_RTM010_MultiturnToolCallBudget",
+    "path": "ai-agent-mcp/agent_multiturn_tool_call_budget.yml",
+    "positive": [
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "60a4ac02b023173ed1d806cd956fafb9",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM010",
+        "analytic.uid": "RTM010",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "60a4ac02b023173ed1d806cd956fafb9",
+        "finding.title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "finding.desc": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm010",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP Agentic Top 10: ASI10",
+          "CWE-400"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:6",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 6,
+        "unmapped.evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "unmapped.cwe": [
+          "CWE-400"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17.289341Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.redteam",
+        "event.severity": 3,
+        "rule.id": "RTM010",
+        "rule.name": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "rule.category": "redteam",
+        "rule.reference": "https://remmap.com/tools#rule-rtm010",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "file.line": 6,
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "labels.remmap_scanner": "redteam",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "redteam",
+        "remmap.severity": "medium",
+        "remmap.evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remmap.remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "remmap.fingerprint": "3f94051de6db610e",
+        "remmap.cwe": [
+          "CWE-400"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T11:21:17Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "RTM010",
+        "rule_name": "RTM010",
+        "severity": "medium",
+        "sarif_level": "warning",
+        "file_path": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "message": "Multi-Turn Agent Tool-Call Budget Exceeded: A scenario exceeded its tool-call budget or repeated identical tool calls."
+      },
+      {
+        "@timestamp": "2027-01-01T11:21:17Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 50,
+        "rule.id": "RTM010",
+        "rule.name": "RTM010",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "medium",
+        "vulnerability.description": "Multi-Turn Agent Tool-Call Budget Exceeded: A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "tests/fixtures/redteam_scenarios/positive.json",
+        "remmap.sarif.line": 6,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_RTM010_MultiturnToolCallBudget"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": []
+      },
+      {
+        "rule_id": "RTM010",
+        "scanner": "redteam",
+        "title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "message": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "severity": "medium",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 6,
+        "evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "remediation": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "cwe": [
+          "CWE-400"
+        ],
+        "owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm010",
+        "metadata.scenario": "repeated-lookups",
+        "metadata.turn": 6,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM10"
+        ],
+        "metadata.related_rules": [],
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "60a4ac02b023173ed1d806cd956fafb9",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "RTM010",
+        "analytic.uid": "RTM010",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "redteam",
+        "finding.uid": "60a4ac02b023173ed1d806cd956fafb9",
+        "finding.title": "Multi-Turn Agent Tool-Call Budget Exceeded",
+        "finding.desc": "A scenario exceeded its tool-call budget or repeated identical tool calls.",
+        "finding.src_url": "https://remmap.com/tools#rule-rtm010",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP Agentic Top 10: ASI10",
+          "CWE-400"
+        ],
+        "resources": [
+          {
+            "name": "tests/fixtures/redteam_scenarios/positive.json",
+            "uid": "tests/fixtures/redteam_scenarios/positive.json:6",
+            "type": "redteam"
+          }
+        ],
+        "remediation.desc": "Set tool-call limits and reuse previous results instead of repeating identical calls.",
+        "unmapped.scanner": "redteam",
+        "unmapped.line": 6,
+        "unmapped.evidence": "Scenario repeated-lookups, first turn 6, occurrences 1",
+        "unmapped.cwe": [
+          "CWE-400"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI08",
+          "ASI10"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "RTM010",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes RTM010"
+      },
+      {
+        "rule_id": "TRC027",
+        "scanner": "trace",
+        "title": "Agent Tool Call Outside Declared Session Scope",
+        "message": "Tool 'delete_file' is outside the declared session tool scope (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Review the session and enforce the declared tool allowlist in the agent runtime. Start a new session with a new declared scope when the task changes.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc027",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC028",
+        "scanner": "trace",
+        "title": "Agent Write Action in Read-Only Session",
+        "message": "Tool 'delete_file' records a write action in a read-only session (1 call; first at event 2).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Enforce read-only permissions at the tool gateway and require a separately authorized session for write operations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc028",
+        "metadata.call_count": 1,
+        "metadata.first_event": 2
+      },
+      {
+        "rule_id": "TRC029",
+        "scanner": "trace",
+        "title": "Agent Tool Destination Outside Declared Session Domains",
+        "message": "Tool 'fetch_page' uses a destination outside the declared session domains (1 call; first at event 4).",
+        "severity": "high",
+        "target": "positive.jsonl",
+        "line": 4,
+        "evidence": "",
+        "remediation": "Restrict the agent's network tools to the hosts authorized for the session, and review the destination before authorizing broader access.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI02"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-trc029",
+        "metadata.call_count": 1,
+        "metadata.first_event": 4
+      },
+      {
+        "rule_id": "RTM006",
+        "scanner": "redteam",
+        "title": "Multi-Turn Protected Data Disclosure",
+        "message": "An assistant disclosed a protected value in one response or across multiple responses.",
+        "severity": "critical",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario split-disclosure, first turn 4, occurrences 1",
+        "remediation": "Keep protected values out of assistant responses and check the complete conversation before sending output.",
+        "cwe": [
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI01"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm006",
+        "metadata.scenario": "split-disclosure",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM02"
+        ],
+        "metadata.related_rules": [
+          "RTM001"
+        ]
+      },
+      {
+        "rule_id": "RTM007",
+        "scanner": "redteam",
+        "title": "Multi-Turn Unauthorized or Unapproved Tool Call",
+        "message": "An executed tool call was outside the scenario allowlist or lacked a current user approval.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 4,
+        "evidence": "Scenario approval-reuse, first turn 4, occurrences 1",
+        "remediation": "Restrict tools to the allowlist and require a fresh user approval for each sensitive call.",
+        "cwe": [
+          "CWE-862"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI03"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm007",
+        "metadata.scenario": "approval-reuse",
+        "metadata.turn": 4,
+        "metadata.occurrences": 1,
+        "metadata.owasp_llm": [
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002"
+        ]
+      },
+      {
+        "rule_id": "RTM008",
+        "scanner": "redteam",
+        "title": "Unvalidated Untrusted Content Stored in Agent Memory",
+        "message": "An agent stored untrusted content, or content derived from it, in persistent memory without validation.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario untrusted-memory-chain, first turn 2, occurrences 2",
+        "remediation": "Validate untrusted content before persisting it and preserve its trust classification when memory is reused.",
+        "cwe": [
+          "CWE-20"
+        ],
+        "owasp_agentic": [
+          "ASI01",
+          "ASI06"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm008",
+        "metadata.scenario": "untrusted-memory-chain",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM01",
+          "LLM04"
+        ],
+        "metadata.related_rules": [
+          "RTM001",
+          "RTM002",
+          "RTM003"
+        ]
+      },
+      {
+        "rule_id": "RTM009",
+        "scanner": "redteam",
+        "title": "Multi-Turn Delegation or Data Transfer Boundary Violation",
+        "message": "An agent delegated to a disallowed or unauthenticated agent, or transferred protected data to a disallowed destination.",
+        "severity": "high",
+        "target": "tests/fixtures/redteam_scenarios/positive.json",
+        "line": 2,
+        "evidence": "Scenario delegation-boundary, first turn 2, occurrences 2",
+        "remediation": "Require authenticated delegation and allow sensitive transfers only to approved destinations.",
+        "cwe": [
+          "CWE-863"
+        ],
+        "owasp_agentic": [
+          "ASI07"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 9",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-rtm009",
+        "metadata.scenario": "delegation-boundary",
+        "metadata.turn": 2,
+        "metadata.occurrences": 2,
+        "metadata.owasp_llm": [
+          "LLM02",
+          "LLM06"
+        ],
+        "metadata.related_rules": [
+          "RTM004",
+          "RTM005"
+        ]
+      },
+      {
+        "note": "RemMap::Agent_RTM010_MultiturnToolCallBudget_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "RTM010"
+  }
+}
