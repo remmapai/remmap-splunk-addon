@@ -99,3 +99,8 @@ RemMap Agent Security - Command Execution During AI Package Installation,AML.T00
 RemMap Agent Security - Encoded Payload During AI Package Installation,AML.T0011.001;AML.T0120,Malicious Package;AI Artifact Repository,T1027
 RemMap Agent Security - Credential or Environment Collection During AI Package Installation,AML.T0055;AML.T0011.001,Unsecured Credentials;Malicious Package,T1552.001
 RemMap Agent Security - Binary Download During AI Package Installation,AML.T0011.001,Malicious Package,T1105
+RemMap Agent Security - AI Spending Spike Above Session Baseline,AML.T0034;AML.T0034.002,Cost Harvesting;Agentic Resource Consumption,T1499
+RemMap Agent Security - Expensive AI Calls Repeat Without Progress,AML.T0034.002,Agentic Resource Consumption,T1499
+RemMap Agent Security - Unbounded AI Model or Tool Fan-Out,AML.T0034.002;AML.T0029,Agentic Resource Consumption;Denial of AI Service,T1499
+RemMap Agent Security - Untrusted Input Controls AI Spending,AML.T0034;AML.T0034.001,Cost Harvesting;Resource-Intensive Queries,T1499
+RemMap Agent Security - AI Token Amplification Across Linked Calls,AML.T0034.002,Agentic Resource Consumption,T1499

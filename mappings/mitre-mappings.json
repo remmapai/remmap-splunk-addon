@@ -2387,6 +2387,111 @@
           "url": "https://attack.mitre.org/techniques/T1105/"
         }
       ]
+    },
+    {
+      "detection": "RemMap Agent Security - AI Spending Spike Above Session Baseline",
+      "title": "RemMap Agent Security - AI Spending Spike Above Session Baseline",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034",
+          "name": "Cost Harvesting",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034"
+        },
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Expensive AI Calls Repeat Without Progress",
+      "title": "RemMap Agent Security - Expensive AI Calls Repeat Without Progress",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Unbounded AI Model or Tool Fan-Out",
+      "title": "RemMap Agent Security - Unbounded AI Model or Tool Fan-Out",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        },
+        {
+          "id": "AML.T0029",
+          "name": "Denial of AI Service",
+          "url": "https://atlas.mitre.org/techniques/AML.T0029"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Untrusted Input Controls AI Spending",
+      "title": "RemMap Agent Security - Untrusted Input Controls AI Spending",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034",
+          "name": "Cost Harvesting",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034"
+        },
+        {
+          "id": "AML.T0034.001",
+          "name": "Resource-Intensive Queries",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - AI Token Amplification Across Linked Calls",
+      "title": "RemMap Agent Security - AI Token Amplification Across Linked Calls",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0034.002",
+          "name": "Agentic Resource Consumption",
+          "url": "https://atlas.mitre.org/techniques/AML.T0034.002"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
     }
   ]
 }
