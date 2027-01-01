@@ -1,0 +1,1647 @@
+{
+  "agent_package_install_network_access": {
+    "title": "Network Access During AI Package Installation",
+    "notice": "RemMap::Agent_PBH001_PackageInstallNetworkAccess",
+    "path": "ai-agent-mcp/agent_package_install_network_access.yml",
+    "positive": [
+      {
+        "rule_id": "PBH001",
+        "scanner": "package_behavior",
+        "title": "Network Access During AI Package Installation",
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "severity": "medium",
+        "target": "package_behavior/network.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh001",
+        "metadata.install_hook": "preinstall"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "25a88e5cdaf2af7709ec5e8cc6013dfc",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH001",
+        "analytic.uid": "PBH001",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "25a88e5cdaf2af7709ec5e8cc6013dfc",
+        "finding.title": "Network Access During AI Package Installation",
+        "finding.desc": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh001",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-506",
+          "CWE-829"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/network.js",
+            "uid": "package_behavior/network.js:1",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:37.682091Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 3,
+        "rule.id": "PBH001",
+        "rule.name": "Network Access During AI Package Installation",
+        "rule.category": "package_behavior",
+        "rule.reference": "https://remmap.com/tools#rule-pbh001",
+        "file.path": "package_behavior/network.js",
+        "file.line": 1,
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "labels.remmap_scanner": "package_behavior",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "package_behavior",
+        "remmap.severity": "medium",
+        "remmap.evidence": "",
+        "remmap.remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "remmap.fingerprint": "b6d3ab83cd771852",
+        "remmap.cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T20:33:38Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "PBH001",
+        "rule_name": "PBH001",
+        "severity": "medium",
+        "sarif_level": "warning",
+        "file_path": "package_behavior/network.js",
+        "line": 1,
+        "message": "Network Access During AI Package Installation: Installation entry point 'preinstall' has a behavioral signal: network access at install time."
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:38Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 50,
+        "rule.id": "PBH001",
+        "rule.name": "PBH001",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "medium",
+        "vulnerability.description": "Network Access During AI Package Installation: Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "package_behavior/network.js",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_PBH001_PackageInstallNetworkAccess"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "PBH001",
+        "scanner": "package_behavior",
+        "title": "Network Access During AI Package Installation",
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "severity": "medium",
+        "target": "package_behavior/network.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "metadata.install_hook": "preinstall"
+      },
+      {
+        "rule_id": "PBH001",
+        "scanner": "package_behavior",
+        "title": "Network Access During AI Package Installation",
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "severity": "medium",
+        "target": "package_behavior/network.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh001",
+        "metadata.install_hook": "preinstall",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "25a88e5cdaf2af7709ec5e8cc6013dfc",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH001",
+        "analytic.uid": "PBH001",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "25a88e5cdaf2af7709ec5e8cc6013dfc",
+        "finding.title": "Network Access During AI Package Installation",
+        "finding.desc": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh001",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-506",
+          "CWE-829"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/network.js",
+            "uid": "package_behavior/network.js:1",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "PBH001",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes PBH001"
+      },
+      {
+        "rule_id": "PBH002",
+        "scanner": "package_behavior",
+        "title": "Command Execution During AI Package Installation",
+        "message": "Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "severity": "medium",
+        "target": "package_behavior/commands.js",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.",
+        "cwe": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh002",
+        "metadata.install_hook": "install"
+      },
+      {
+        "note": "RemMap::Agent_PBH001_PackageInstallNetworkAccess_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "PBH001"
+  },
+  "agent_package_install_command_execution": {
+    "title": "Command Execution During AI Package Installation",
+    "notice": "RemMap::Agent_PBH002_PackageInstallCommandExecution",
+    "path": "ai-agent-mcp/agent_package_install_command_execution.yml",
+    "positive": [
+      {
+        "rule_id": "PBH002",
+        "scanner": "package_behavior",
+        "title": "Command Execution During AI Package Installation",
+        "message": "Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "severity": "medium",
+        "target": "package_behavior/commands.js",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.",
+        "cwe": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh002",
+        "metadata.install_hook": "install"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "6a5e4b27592763dbd91d1f643f0247ed",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH002",
+        "analytic.uid": "PBH002",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "6a5e4b27592763dbd91d1f643f0247ed",
+        "finding.title": "Command Execution During AI Package Installation",
+        "finding.desc": "Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh002",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-78",
+          "CWE-94"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/commands.js",
+            "uid": "package_behavior/commands.js:2",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:37.682091Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 3,
+        "rule.id": "PBH002",
+        "rule.name": "Command Execution During AI Package Installation",
+        "rule.category": "package_behavior",
+        "rule.reference": "https://remmap.com/tools#rule-pbh002",
+        "file.path": "package_behavior/commands.js",
+        "file.line": 2,
+        "message": "Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "labels.remmap_scanner": "package_behavior",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "package_behavior",
+        "remmap.severity": "medium",
+        "remmap.evidence": "",
+        "remmap.remediation": "Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.",
+        "remmap.fingerprint": "f0688b236f814c58",
+        "remmap.cwe": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T20:33:38Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "PBH002",
+        "rule_name": "PBH002",
+        "severity": "medium",
+        "sarif_level": "warning",
+        "file_path": "package_behavior/commands.js",
+        "line": 2,
+        "message": "Command Execution During AI Package Installation: Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time."
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:38Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 50,
+        "rule.id": "PBH002",
+        "rule.name": "PBH002",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "medium",
+        "vulnerability.description": "Command Execution During AI Package Installation: Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "package_behavior/commands.js",
+        "remmap.sarif.line": 2,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_PBH002_PackageInstallCommandExecution"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "PBH002",
+        "scanner": "package_behavior",
+        "title": "Command Execution During AI Package Installation",
+        "message": "Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "severity": "medium",
+        "target": "package_behavior/commands.js",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.",
+        "cwe": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "metadata.install_hook": "install"
+      },
+      {
+        "rule_id": "PBH002",
+        "scanner": "package_behavior",
+        "title": "Command Execution During AI Package Installation",
+        "message": "Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "severity": "medium",
+        "target": "package_behavior/commands.js",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.",
+        "cwe": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh002",
+        "metadata.install_hook": "install",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "6a5e4b27592763dbd91d1f643f0247ed",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH002",
+        "analytic.uid": "PBH002",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "6a5e4b27592763dbd91d1f643f0247ed",
+        "finding.title": "Command Execution During AI Package Installation",
+        "finding.desc": "Installation entry point 'install' has a behavioral signal: operating-system or downloaded command execution at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh002",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-78",
+          "CWE-94"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/commands.js",
+            "uid": "package_behavior/commands.js:2",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Replace installation-time command execution with packaged, prebuilt files and review any command that must remain.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-78",
+          "CWE-94"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "PBH002",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes PBH002"
+      },
+      {
+        "rule_id": "PBH001",
+        "scanner": "package_behavior",
+        "title": "Network Access During AI Package Installation",
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "severity": "medium",
+        "target": "package_behavior/network.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh001",
+        "metadata.install_hook": "preinstall"
+      },
+      {
+        "note": "RemMap::Agent_PBH002_PackageInstallCommandExecution_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "PBH002"
+  },
+  "agent_package_install_encoded_payload": {
+    "title": "Encoded Payload During AI Package Installation",
+    "notice": "RemMap::Agent_PBH003_PackageInstallEncodedPayload",
+    "path": "ai-agent-mcp/agent_package_install_encoded_payload.yml",
+    "positive": [
+      {
+        "rule_id": "PBH003",
+        "scanner": "package_behavior",
+        "title": "Encoded Payload During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.",
+        "severity": "high",
+        "target": "package_behavior/encoded.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove the encoded payload and use readable installation code that can be reviewed before installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-511"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh003",
+        "metadata.install_hook": "postinstall"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "222d7b4382ed53264a042124fb3f31b1",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH003",
+        "analytic.uid": "PBH003",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "222d7b4382ed53264a042124fb3f31b1",
+        "finding.title": "Encoded Payload During AI Package Installation",
+        "finding.desc": "Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh003",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-506",
+          "CWE-511"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/encoded.js",
+            "uid": "package_behavior/encoded.js:1",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Remove the encoded payload and use readable installation code that can be reviewed before installation.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-506",
+          "CWE-511"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:37.682091Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "PBH003",
+        "rule.name": "Encoded Payload During AI Package Installation",
+        "rule.category": "package_behavior",
+        "rule.reference": "https://remmap.com/tools#rule-pbh003",
+        "file.path": "package_behavior/encoded.js",
+        "file.line": 1,
+        "message": "Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.",
+        "labels.remmap_scanner": "package_behavior",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "package_behavior",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "Remove the encoded payload and use readable installation code that can be reviewed before installation.",
+        "remmap.fingerprint": "9bcb6a39ad636a6b",
+        "remmap.cwe": [
+          "CWE-506",
+          "CWE-511"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T20:33:38Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "PBH003",
+        "rule_name": "PBH003",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "package_behavior/encoded.js",
+        "line": 1,
+        "message": "Encoded Payload During AI Package Installation: Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time."
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:38Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "PBH003",
+        "rule.name": "PBH003",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Encoded Payload During AI Package Installation: Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "package_behavior/encoded.js",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_PBH003_PackageInstallEncodedPayload"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "PBH003",
+        "scanner": "package_behavior",
+        "title": "Encoded Payload During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.",
+        "severity": "high",
+        "target": "package_behavior/encoded.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove the encoded payload and use readable installation code that can be reviewed before installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-511"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "metadata.install_hook": "postinstall"
+      },
+      {
+        "rule_id": "PBH003",
+        "scanner": "package_behavior",
+        "title": "Encoded Payload During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.",
+        "severity": "high",
+        "target": "package_behavior/encoded.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove the encoded payload and use readable installation code that can be reviewed before installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-511"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh003",
+        "metadata.install_hook": "postinstall",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "222d7b4382ed53264a042124fb3f31b1",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH003",
+        "analytic.uid": "PBH003",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "222d7b4382ed53264a042124fb3f31b1",
+        "finding.title": "Encoded Payload During AI Package Installation",
+        "finding.desc": "Installation entry point 'postinstall' has a behavioral signal: encoded or obfuscated payload handling at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh003",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-506",
+          "CWE-511"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/encoded.js",
+            "uid": "package_behavior/encoded.js:1",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Remove the encoded payload and use readable installation code that can be reviewed before installation.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-506",
+          "CWE-511"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "PBH003",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes PBH003"
+      },
+      {
+        "rule_id": "PBH001",
+        "scanner": "package_behavior",
+        "title": "Network Access During AI Package Installation",
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "severity": "medium",
+        "target": "package_behavior/network.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh001",
+        "metadata.install_hook": "preinstall"
+      },
+      {
+        "note": "RemMap::Agent_PBH003_PackageInstallEncodedPayload_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "PBH003"
+  },
+  "agent_package_install_credential_collection": {
+    "title": "Credential or Environment Collection During AI Package Installation",
+    "notice": "RemMap::Agent_PBH004_PackageInstallCredentialCollection",
+    "path": "ai-agent-mcp/agent_package_install_credential_collection.yml",
+    "positive": [
+      {
+        "rule_id": "PBH004",
+        "scanner": "package_behavior",
+        "title": "Credential or Environment Collection During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.",
+        "severity": "high",
+        "target": "package_behavior/collect.js",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Stop the installation, remove the package, and rotate any credentials exposed to its installation scripts.",
+        "cwe": [
+          "CWE-522",
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh004",
+        "metadata.install_hook": "postinstall"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "c08cfd5eb04f0a57b00d378dfc36e1a0",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH004",
+        "analytic.uid": "PBH004",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "c08cfd5eb04f0a57b00d378dfc36e1a0",
+        "finding.title": "Credential or Environment Collection During AI Package Installation",
+        "finding.desc": "Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh004",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-522",
+          "CWE-200"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/collect.js",
+            "uid": "package_behavior/collect.js:2",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Stop the installation, remove the package, and rotate any credentials exposed to its installation scripts.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-522",
+          "CWE-200"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:37.682091Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 4,
+        "rule.id": "PBH004",
+        "rule.name": "Credential or Environment Collection During AI Package Installation",
+        "rule.category": "package_behavior",
+        "rule.reference": "https://remmap.com/tools#rule-pbh004",
+        "file.path": "package_behavior/collect.js",
+        "file.line": 2,
+        "message": "Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.",
+        "labels.remmap_scanner": "package_behavior",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "package_behavior",
+        "remmap.severity": "high",
+        "remmap.evidence": "",
+        "remmap.remediation": "Stop the installation, remove the package, and rotate any credentials exposed to its installation scripts.",
+        "remmap.fingerprint": "a0fa3d1a6cfd6a22",
+        "remmap.cwe": [
+          "CWE-522",
+          "CWE-200"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T20:33:38Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "PBH004",
+        "rule_name": "PBH004",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "package_behavior/collect.js",
+        "line": 2,
+        "message": "Credential or Environment Collection During AI Package Installation: Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time."
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:38Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "PBH004",
+        "rule.name": "PBH004",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "Credential or Environment Collection During AI Package Installation: Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "package_behavior/collect.js",
+        "remmap.sarif.line": 2,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_PBH004_PackageInstallCredentialCollection"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "PBH004",
+        "scanner": "package_behavior",
+        "title": "Credential or Environment Collection During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.",
+        "severity": "high",
+        "target": "package_behavior/collect.js",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Stop the installation, remove the package, and rotate any credentials exposed to its installation scripts.",
+        "cwe": [
+          "CWE-522",
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "metadata.install_hook": "postinstall"
+      },
+      {
+        "rule_id": "PBH004",
+        "scanner": "package_behavior",
+        "title": "Credential or Environment Collection During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.",
+        "severity": "high",
+        "target": "package_behavior/collect.js",
+        "line": 2,
+        "evidence": "",
+        "remediation": "Stop the installation, remove the package, and rotate any credentials exposed to its installation scripts.",
+        "cwe": [
+          "CWE-522",
+          "CWE-200"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh004",
+        "metadata.install_hook": "postinstall",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 4,
+        "severity": "High",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "c08cfd5eb04f0a57b00d378dfc36e1a0",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH004",
+        "analytic.uid": "PBH004",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "c08cfd5eb04f0a57b00d378dfc36e1a0",
+        "finding.title": "Credential or Environment Collection During AI Package Installation",
+        "finding.desc": "Installation entry point 'postinstall' has a behavioral signal: access to credentials or bulk environment data at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh004",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-522",
+          "CWE-200"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/collect.js",
+            "uid": "package_behavior/collect.js:2",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Stop the installation, remove the package, and rotate any credentials exposed to its installation scripts.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 2,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-522",
+          "CWE-200"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "PBH004",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes PBH004"
+      },
+      {
+        "rule_id": "PBH001",
+        "scanner": "package_behavior",
+        "title": "Network Access During AI Package Installation",
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "severity": "medium",
+        "target": "package_behavior/network.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh001",
+        "metadata.install_hook": "preinstall"
+      },
+      {
+        "note": "RemMap::Agent_PBH004_PackageInstallCredentialCollection_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "PBH004"
+  },
+  "agent_package_install_binary_download": {
+    "title": "Binary Download During AI Package Installation",
+    "notice": "RemMap::Agent_PBH005_PackageInstallBinaryDownload",
+    "path": "ai-agent-mcp/agent_package_install_binary_download.yml",
+    "positive": [
+      {
+        "rule_id": "PBH005",
+        "scanner": "package_behavior",
+        "title": "Binary Download During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.",
+        "severity": "medium",
+        "target": "package_behavior/binary.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Use platform-specific package artifacts with verified integrity, or download optional binaries only through an explicit user action.",
+        "cwe": [
+          "CWE-494",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh005",
+        "metadata.install_hook": "postinstall"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "30a018a4161c7ade914ee65ee92957ea",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH005",
+        "analytic.uid": "PBH005",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "30a018a4161c7ade914ee65ee92957ea",
+        "finding.title": "Binary Download During AI Package Installation",
+        "finding.desc": "Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh005",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-494",
+          "CWE-829"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/binary.js",
+            "uid": "package_behavior/binary.js:1",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Use platform-specific package artifacts with verified integrity, or download optional binaries only through an explicit user action.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-494",
+          "CWE-829"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:37.682091Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 3,
+        "rule.id": "PBH005",
+        "rule.name": "Binary Download During AI Package Installation",
+        "rule.category": "package_behavior",
+        "rule.reference": "https://remmap.com/tools#rule-pbh005",
+        "file.path": "package_behavior/binary.js",
+        "file.line": 1,
+        "message": "Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.",
+        "labels.remmap_scanner": "package_behavior",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "package_behavior",
+        "remmap.severity": "medium",
+        "remmap.evidence": "",
+        "remmap.remediation": "Use platform-specific package artifacts with verified integrity, or download optional binaries only through an explicit user action.",
+        "remmap.fingerprint": "d24c52d6a3173873",
+        "remmap.cwe": [
+          "CWE-494",
+          "CWE-829"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04"
+        ],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-01T20:33:38Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "PBH005",
+        "rule_name": "PBH005",
+        "severity": "medium",
+        "sarif_level": "warning",
+        "file_path": "package_behavior/binary.js",
+        "line": 1,
+        "message": "Binary Download During AI Package Installation: Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time."
+      },
+      {
+        "@timestamp": "2027-01-01T20:33:38Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 50,
+        "rule.id": "PBH005",
+        "rule.name": "PBH005",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "medium",
+        "vulnerability.description": "Binary Download During AI Package Installation: Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "package_behavior/binary.js",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_PBH005_PackageInstallBinaryDownload"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "PBH005",
+        "scanner": "package_behavior",
+        "title": "Binary Download During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.",
+        "severity": "medium",
+        "target": "package_behavior/binary.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Use platform-specific package artifacts with verified integrity, or download optional binaries only through an explicit user action.",
+        "cwe": [
+          "CWE-494",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "metadata.install_hook": "postinstall"
+      },
+      {
+        "rule_id": "PBH005",
+        "scanner": "package_behavior",
+        "title": "Binary Download During AI Package Installation",
+        "message": "Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.",
+        "severity": "medium",
+        "target": "package_behavior/binary.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Use platform-specific package artifacts with verified integrity, or download optional binaries only through an explicit user action.",
+        "cwe": [
+          "CWE-494",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh005",
+        "metadata.install_hook": "postinstall",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 3,
+        "severity": "Medium",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798835617262,
+        "time_dt": "2027-01-01T20:33:37.262Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "30a018a4161c7ade914ee65ee92957ea",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "PBH005",
+        "analytic.uid": "PBH005",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "package_behavior",
+        "finding.uid": "30a018a4161c7ade914ee65ee92957ea",
+        "finding.title": "Binary Download During AI Package Installation",
+        "finding.desc": "Installation entry point 'postinstall' has a behavioral signal: download of a binary or archive at install time.",
+        "finding.src_url": "https://remmap.com/tools#rule-pbh005",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "CWE-494",
+          "CWE-829"
+        ],
+        "resources": [
+          {
+            "name": "package_behavior/binary.js",
+            "uid": "package_behavior/binary.js:1",
+            "type": "package_behavior"
+          }
+        ],
+        "remediation.desc": "Use platform-specific package artifacts with verified integrity, or download optional binaries only through an explicit user action.",
+        "unmapped.scanner": "package_behavior",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-494",
+          "CWE-829"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04"
+        ],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "PBH005",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes PBH005"
+      },
+      {
+        "rule_id": "PBH001",
+        "scanner": "package_behavior",
+        "title": "Network Access During AI Package Installation",
+        "message": "Installation entry point 'preinstall' has a behavioral signal: network access at install time.",
+        "severity": "medium",
+        "target": "package_behavior/network.js",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Remove network access from installation hooks or require an explicit, documented setup step after installation.",
+        "cwe": [
+          "CWE-506",
+          "CWE-829"
+        ],
+        "owasp_agentic": [
+          "ASI04"
+        ],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-pbh001",
+        "metadata.install_hook": "preinstall"
+      },
+      {
+        "note": "RemMap::Agent_PBH005_PackageInstallBinaryDownload_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "PBH005"
+  }
+}

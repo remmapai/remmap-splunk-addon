@@ -94,3 +94,8 @@ RemMap Agent Security - Payment Signing Secret Exposed to Agent Context,AML.T005
 RemMap Agent Security - Payment Recipient Is Not Pinned,AML.T0053;AML.T0051,AI Agent Tool Invocation;LLM Prompt Injection,T1657
 RemMap Agent Security - Agent Payments Lack Network or Asset Restrictions,AML.T0053,AI Agent Tool Invocation,T1657
 RemMap Agent Security - Repeated Identical Paid Tool Calls,AML.T0034.002;AML.T0053,Agentic Resource Consumption;AI Agent Tool Invocation,T1499
+RemMap Agent Security - Network Access During AI Package Installation,AML.T0010;AML.T0011.001,Supply Chain Compromise;Malicious Package,T1195.002
+RemMap Agent Security - Command Execution During AI Package Installation,AML.T0011.001,Malicious Package,T1059
+RemMap Agent Security - Encoded Payload During AI Package Installation,AML.T0011.001;AML.T0120,Malicious Package;AI Artifact Repository,T1027
+RemMap Agent Security - Credential or Environment Collection During AI Package Installation,AML.T0055;AML.T0011.001,Unsecured Credentials;Malicious Package,T1552.001
+RemMap Agent Security - Binary Download During AI Package Installation,AML.T0011.001,Malicious Package,T1105
