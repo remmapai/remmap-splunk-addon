@@ -73,3 +73,24 @@ RemMap Agent Security - Unmasked Sensitive Data in Recorded Tool or Configuratio
 RemMap Agent Security - Agent Granted Tools Not Used in Recorded Traces,AML.T0053,AI Agent Tool Invocation,T1078
 RemMap Agent Security - Agent Middleware Denied Tool Operation,AML.T0053,AI Agent Tool Invocation,T1059
 RemMap Agent Security - Agent Middleware Audit Warning for Tool Operation,AML.T0053,AI Agent Tool Invocation,T1059
+RemMap Agent Security - Instruction-Like Content in Stored Memory,AML.T0080.000;AML.T0051,Memory;LLM Prompt Injection,T1565.001
+RemMap Agent Security - Memory Entry Has No Provenance,AML.T0080.000,Memory,T1565.001
+RemMap Agent Security - Unverified Memory Entry,AML.T0080.000;AML.T0070,Memory;RAG Poisoning,T1565.001
+RemMap Agent Security - Stale or Expired Memory Entry,AML.T0080.000,Memory,T1565.001
+RemMap Agent Security - Memory Retention Is Missing or Unbounded,AML.T0085.002,Conversation Context and Memory,T1005
+RemMap Agent Security - Shared Memory Has No Isolation Boundary,AML.T0085.002;AML.T0085.000,Conversation Context and Memory;RAG Databases,T1005
+RemMap Agent Security - Retrieved Content Persisted Without Review,AML.T0070;AML.T0080.000,RAG Poisoning;Memory,T1565.001
+RemMap Agent Security - Agent With Destructive Tools Has No Kill Switch,AML.T0053;AML.T0081,AI Agent Tool Invocation;Modify AI Agent Configuration,T1059
+RemMap Agent Security - Agent With Destructive Tools Has No Circuit Breaker,AML.T0034.002;AML.T0053,Agentic Resource Consumption;AI Agent Tool Invocation,T1499
+RemMap Agent Security - Destructive Agent Tool Does Not Require Approval,AML.T0053;AML.T0101,AI Agent Tool Invocation;Data Destruction via AI Agent Tool Invocation,T1059
+RemMap Agent Security - Shared Service Credential Across Agents or MCP Servers,AML.T0012;AML.T0083,Valid Accounts;Credentials from AI Agent Configuration,T1078
+RemMap Agent Security - Agent Token Delegation Without Audience or Scope Restriction,AML.T0091.000,Application Access Token,T1550.001
+RemMap Agent Security - Non-Expiring or Long-Lived Agent Token,AML.T0091.000;AML.T0055,Application Access Token;Unsecured Credentials,T1550.001
+RemMap Agent Security - Claimed Agent Identity Has No Verifiable Signature,AML.T0073,Impersonation,T1036
+RemMap Agent Security - Subagent Inherits Full Parent Credentials,AML.T0083;AML.T0012,Credentials from AI Agent Configuration;Valid Accounts,T1078
+RemMap Agent Security - Agent Payment Flow Has No Spending Limit,AML.T0053;AML.T0034.002,AI Agent Tool Invocation;Agentic Resource Consumption,T1657
+RemMap Agent Security - Agent Payments Bypass Human Approval,AML.T0053;AML.T0081,AI Agent Tool Invocation;Modify AI Agent Configuration,T1657
+RemMap Agent Security - Payment Signing Secret Exposed to Agent Context,AML.T0055;AML.T0083,Unsecured Credentials;Credentials from AI Agent Configuration,T1552
+RemMap Agent Security - Payment Recipient Is Not Pinned,AML.T0053;AML.T0051,AI Agent Tool Invocation;LLM Prompt Injection,T1657
+RemMap Agent Security - Agent Payments Lack Network or Asset Restrictions,AML.T0053,AI Agent Tool Invocation,T1657
+RemMap Agent Security - Repeated Identical Paid Tool Calls,AML.T0034.002;AML.T0053,Agentic Resource Consumption;AI Agent Tool Invocation,T1499
