@@ -96,9 +96,9 @@ Open **RemMap Zeek AI and Network Security** (`remmap_zeek_ai_security`) from th
 - BGP peer and plaintext SNMP/Telnet management notices
 - Cloud IAM policy changes, Kubernetes RBAC changes, and OSPF adjacency events
 
-## Using with flagship remmap 0.25.0
+## Using with flagship remmap 0.28.4
 
-Flagship [remmap](https://github.com/remmapai/remmap) v0.25.0 provides 909 built-in rules across 11 modules. It covers AI security and AI optimization, including Deterministic Workload Offloading (`remmap optimize`), and can sync live rulepacks with `remmap rules sync`. Findings are written natively as SARIF 2.1.0, OCSF 1.3.0, ECS, CEF, and LEEF.
+Flagship [remmap](https://github.com/remmapai/remmap) v0.28.4 provides 942 built-in rules across 11 modules. It covers AI security and AI optimization, including Deterministic Workload Offloading (`remmap optimize`), and can sync live rulepacks with `remmap rules sync`. Findings are written natively as SARIF 2.1.0, OCSF 1.3.0, ECS, CEF, and LEEF.
 
 ```bash
 # SARIF 2.1.0 findings for bin/remmap_sarif_ingest.py
