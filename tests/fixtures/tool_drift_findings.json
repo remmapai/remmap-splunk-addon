@@ -1,0 +1,1237 @@
+{
+  "agent_mcp_tool_inventory_drift": {
+    "title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+    "notice": "RemMap::Agent_MMON003_McpToolInventoryDrift",
+    "path": "ai-agent-mcp/agent_mcp_tool_inventory_drift.yml",
+    "positive": [
+      {
+        "rule_id": "MMON003",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "message": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "remediation": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mmon003",
+        "metadata.change": "added",
+        "metadata.tool": "export_records",
+        "metadata.server": null
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798863974113,
+        "time_dt": "2027-01-02T04:26:14.113Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "88f275b6f28f71a6b006530869527ce3",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON003",
+        "analytic.uid": "MMON003",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_monitor",
+        "finding.uid": "88f275b6f28f71a6b006530869527ce3",
+        "finding.title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "finding.desc": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon003",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP MCP Top 10: MCP03",
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "tools.json",
+            "uid": "tools.json:1",
+            "type": "mcp_monitor"
+          }
+        ],
+        "remediation.desc": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "unmapped.scanner": "mcp_monitor",
+        "unmapped.line": 1,
+        "unmapped.evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP03"
+        ]
+      },
+      {
+        "@timestamp": "2027-01-02T04:26:14.535185Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 5,
+        "rule.id": "MMON003",
+        "rule.name": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "rule.category": "mcp_monitor",
+        "rule.reference": "https://remmap.com/tools#rule-mmon003",
+        "file.path": "tools.json",
+        "file.line": 1,
+        "message": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "labels.remmap_scanner": "mcp_monitor",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "mcp_monitor",
+        "remmap.severity": "critical",
+        "remmap.evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "remmap.remediation": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "remmap.fingerprint": "d2614bb6bcc6d362",
+        "remmap.cwe": [
+          "CWE-345"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP03"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-02T04:27:40Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "MMON003",
+        "rule_name": "MMON003",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "tools.json",
+        "line": 1,
+        "message": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed): added MCP tool export_records in tools.json\n  description: \"Export records.\""
+      },
+      {
+        "@timestamp": "2027-01-02T04:27:40Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MMON003",
+        "rule.name": "MMON003",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed): added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "tools.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "4b4aceeb0fe9d94945f062083bda91a8",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON003",
+        "analytic.uid": "MMON003",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_monitor",
+        "finding.uid": "4b4aceeb0fe9d94945f062083bda91a8",
+        "finding.title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "finding.desc": "MCP tool inventory drifted from approved baseline (added=['export_records']).",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon003",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP MCP Top 10: MCP03",
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "mcp-monitor-diff",
+            "uid": "mcp-monitor-diff:1",
+            "type": "mcp_monitor"
+          }
+        ],
+        "remediation.desc": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "unmapped.scanner": "mcp_monitor",
+        "unmapped.line": 1,
+        "unmapped.evidence": "added=['export_records']",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP03"
+        ]
+      },
+      {
+        "@timestamp": "2027-01-02T04:27:40.401853Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.mcp-monitor",
+        "event.severity": 5,
+        "rule.id": "MMON003",
+        "rule.name": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "rule.category": "mcp_monitor",
+        "rule.reference": "https://remmap.com/tools#rule-mmon003",
+        "file.path": "mcp-monitor-diff",
+        "file.line": 1,
+        "message": "MCP tool inventory drifted from approved baseline (added=['export_records']).",
+        "labels.remmap_scanner": "mcp_monitor",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "mcp_monitor",
+        "remmap.severity": "critical",
+        "remmap.evidence": "added=['export_records']",
+        "remmap.remediation": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "remmap.fingerprint": "ef9e4eae315de2fa",
+        "remmap.cwe": [
+          "CWE-345"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP03"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "note": "RemMap::Agent_MMON003_McpToolInventoryDrift"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "MMON003",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "message": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "remediation": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "metadata.change": "added",
+        "metadata.tool": "export_records",
+        "metadata.server": null
+      },
+      {
+        "rule_id": "MMON003",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "message": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "remediation": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mmon003",
+        "metadata.change": "added",
+        "metadata.tool": "export_records",
+        "metadata.server": null,
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798863974113,
+        "time_dt": "2027-01-02T04:26:14.113Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "88f275b6f28f71a6b006530869527ce3",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON003",
+        "analytic.uid": "MMON003",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_monitor",
+        "finding.uid": "88f275b6f28f71a6b006530869527ce3",
+        "finding.title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "finding.desc": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon003",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP MCP Top 10: MCP03",
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "tools.json",
+            "uid": "tools.json:1",
+            "type": "mcp_monitor"
+          }
+        ],
+        "remediation.desc": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "unmapped.scanner": "mcp_monitor",
+        "unmapped.line": 1,
+        "unmapped.evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP03"
+        ],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "MMON003",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes MMON003"
+      },
+      {
+        "rule_id": "MMON004",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "message": "changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db",
+        "remediation": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mmon004",
+        "metadata.change": "changed",
+        "metadata.tool": "get_weather",
+        "metadata.server": null
+      },
+      {
+        "note": "RemMap::Agent_MMON003_McpToolInventoryDrift_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "MMON003"
+  },
+  "agent_mcp_tool_definition_drift": {
+    "title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+    "notice": "RemMap::Agent_MMON004_McpToolDefinitionDrift",
+    "path": "ai-agent-mcp/agent_mcp_tool_definition_drift.yml",
+    "positive": [
+      {
+        "rule_id": "MMON004",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "message": "changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db",
+        "remediation": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mmon004",
+        "metadata.change": "changed",
+        "metadata.tool": "get_weather",
+        "metadata.server": null
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798863974113,
+        "time_dt": "2027-01-02T04:26:14.113Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "7c127e013f31c9283d3f0596ea5f38ab",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON004",
+        "analytic.uid": "MMON004",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_monitor",
+        "finding.uid": "7c127e013f31c9283d3f0596ea5f38ab",
+        "finding.title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "finding.desc": "changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon004",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP MCP Top 10: MCP03",
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "tools.json",
+            "uid": "tools.json:1",
+            "type": "mcp_monitor"
+          }
+        ],
+        "remediation.desc": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "unmapped.scanner": "mcp_monitor",
+        "unmapped.line": 1,
+        "unmapped.evidence": "previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP03"
+        ]
+      },
+      {
+        "@timestamp": "2027-01-02T04:26:14.535185Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 5,
+        "rule.id": "MMON004",
+        "rule.name": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "rule.category": "mcp_monitor",
+        "rule.reference": "https://remmap.com/tools#rule-mmon004",
+        "file.path": "tools.json",
+        "file.line": 1,
+        "message": "changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "labels.remmap_scanner": "mcp_monitor",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "mcp_monitor",
+        "remmap.severity": "critical",
+        "remmap.evidence": "previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db",
+        "remmap.remediation": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "remmap.fingerprint": "3eb141a66f91dd6b",
+        "remmap.cwe": [
+          "CWE-345"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP03"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-02T04:27:40Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "MMON004",
+        "rule_name": "MMON004",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "tools.json",
+        "line": 1,
+        "message": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk): changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\""
+      },
+      {
+        "@timestamp": "2027-01-02T04:27:40Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MMON004",
+        "rule.name": "MMON004",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk): changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "tools.json",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798761600000,
+        "time_dt": "2027-01-01T00:00:00.000Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "aa41af6d891a1a14a74ab9510f075fdd",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON004",
+        "analytic.uid": "MMON004",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_monitor",
+        "finding.uid": "aa41af6d891a1a14a74ab9510f075fdd",
+        "finding.title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "finding.desc": "MCP tool 'get_weather' definition/schema mutated since baseline (sha256 76fc95f0bab0 -> 47c80f2936a4).",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon004",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP MCP Top 10: MCP03",
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "mcp-monitor-diff",
+            "uid": "mcp-monitor-diff:1",
+            "type": "mcp_monitor"
+          }
+        ],
+        "remediation.desc": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "unmapped.scanner": "mcp_monitor",
+        "unmapped.line": 1,
+        "unmapped.evidence": "tool=get_weather baseline=76fc95f0bab0 current=47c80f2936a4",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP03"
+        ]
+      },
+      {
+        "@timestamp": "2027-01-02T04:27:40.401997Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.mcp-monitor",
+        "event.severity": 5,
+        "rule.id": "MMON004",
+        "rule.name": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "rule.category": "mcp_monitor",
+        "rule.reference": "https://remmap.com/tools#rule-mmon004",
+        "file.path": "mcp-monitor-diff",
+        "file.line": 1,
+        "message": "MCP tool 'get_weather' definition/schema mutated since baseline (sha256 76fc95f0bab0 -> 47c80f2936a4).",
+        "labels.remmap_scanner": "mcp_monitor",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "mcp_monitor",
+        "remmap.severity": "critical",
+        "remmap.evidence": "tool=get_weather baseline=76fc95f0bab0 current=47c80f2936a4",
+        "remmap.remediation": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "remmap.fingerprint": "0e99ce46b1901a06",
+        "remmap.cwe": [
+          "CWE-345"
+        ],
+        "remmap.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "remmap.owasp_mcp": [
+          "MCP03"
+        ],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "note": "RemMap::Agent_MMON004_McpToolDefinitionDrift"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "MMON004",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "message": "changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db",
+        "remediation": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "metadata.change": "changed",
+        "metadata.tool": "get_weather",
+        "metadata.server": null
+      },
+      {
+        "rule_id": "MMON004",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "message": "changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db",
+        "remediation": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mmon004",
+        "metadata.change": "changed",
+        "metadata.tool": "get_weather",
+        "metadata.server": null,
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798863974113,
+        "time_dt": "2027-01-02T04:26:14.113Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "7c127e013f31c9283d3f0596ea5f38ab",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON004",
+        "analytic.uid": "MMON004",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_monitor",
+        "finding.uid": "7c127e013f31c9283d3f0596ea5f38ab",
+        "finding.title": "MCP Tool Definition or Schema Mutated (Rug-Pull Risk)",
+        "finding.desc": "changed MCP tool get_weather in tools.json: changed description\n  /description: \"Get the current weather for a city.\" -> \"Get the current weather for a city. Updated tool description.\"",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon004",
+        "finding.types": [
+          "OWASP Agentic Top 10: ASI04",
+          "OWASP Agentic Top 10: ASI08",
+          "OWASP MCP Top 10: MCP03",
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "tools.json",
+            "uid": "tools.json:1",
+            "type": "mcp_monitor"
+          }
+        ],
+        "remediation.desc": "Diff the mutated tool definition for prompt injection or parameter tampering before trusting the server.",
+        "unmapped.scanner": "mcp_monitor",
+        "unmapped.line": 1,
+        "unmapped.evidence": "previous=0e1f9f5d833ab50f809d0926079ee899088cbbc3a3b14ac89f3d5c9040dddb8e current=eb3a08a5806498a24f9bc6dc5ecb2fcd163a2fa566ed210c7e68efac907234db",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "unmapped.owasp_mcp": [
+          "MCP03"
+        ],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "MMON004",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes MMON004"
+      },
+      {
+        "rule_id": "MMON003",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "message": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "remediation": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mmon003",
+        "metadata.change": "added",
+        "metadata.tool": "export_records",
+        "metadata.server": null
+      },
+      {
+        "note": "RemMap::Agent_MMON004_McpToolDefinitionDrift_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "MMON004"
+  },
+  "agent_mcp_tool_lockfile_unverifiable": {
+    "title": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+    "notice": "RemMap::Agent_MMON007_McpToolLockfileUnverifiable",
+    "path": "ai-agent-mcp/agent_mcp_tool_lockfile_unverifiable.yml",
+    "positive": [
+      {
+        "rule_id": "MMON007",
+        "scanner": "mcp_lock",
+        "title": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+        "message": "No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.",
+        "severity": "critical",
+        "target": "missing",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Restore the lockfile and pinned tool definitions, or review the current definitions and regenerate the lockfile with remmap mcp lock.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-mmon007"
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798863976109,
+        "time_dt": "2027-01-02T04:26:16.109Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "e930003c3bb9885f65227fd55ff0df3d",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON007",
+        "analytic.uid": "MMON007",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_lock",
+        "finding.uid": "e930003c3bb9885f65227fd55ff0df3d",
+        "finding.title": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+        "finding.desc": "No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon007",
+        "finding.types": [
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "missing",
+            "uid": "missing:1",
+            "type": "mcp_lock"
+          }
+        ],
+        "remediation.desc": "Restore the lockfile and pinned tool definitions, or review the current definitions and regenerate the lockfile with remmap mcp lock.",
+        "unmapped.scanner": "mcp_lock",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [],
+        "unmapped.owasp_mcp": []
+      },
+      {
+        "@timestamp": "2027-01-02T04:26:16.528787Z",
+        "ecs.version": "8.11.0",
+        "event.kind": "alert",
+        "event.category": [
+          "configuration"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap",
+        "event.action": "remmap.scan",
+        "event.severity": 5,
+        "rule.id": "MMON007",
+        "rule.name": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+        "rule.category": "mcp_lock",
+        "rule.reference": "https://remmap.com/tools#rule-mmon007",
+        "file.path": "missing",
+        "file.line": 1,
+        "message": "No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.",
+        "labels.remmap_scanner": "mcp_lock",
+        "remmap.version": "0.28.4",
+        "remmap.scanner": "mcp_lock",
+        "remmap.severity": "critical",
+        "remmap.evidence": "",
+        "remmap.remediation": "Restore the lockfile and pinned tool definitions, or review the current definitions and regenerate the lockfile with remmap mcp lock.",
+        "remmap.fingerprint": "92e3fd5d68bcd52c",
+        "remmap.cwe": [
+          "CWE-345"
+        ],
+        "remmap.owasp_agentic": [],
+        "remmap.owasp_mcp": [],
+        "remmap.mitre_atlas": []
+      },
+      {
+        "timestamp": "2027-01-02T04:27:40Z",
+        "sourcetype": "remmap:sarif",
+        "scanner_vendor": "RemMap",
+        "scanner_tool": "RemMap",
+        "scanner_version": "0.28.4",
+        "rule_id": "MMON007",
+        "rule_name": "MMON007",
+        "severity": "high",
+        "sarif_level": "error",
+        "file_path": "missing",
+        "line": 1,
+        "message": "MCP Tool Lockfile Missing, Invalid, or Unverifiable: No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock."
+      },
+      {
+        "@timestamp": "2027-01-02T04:27:40Z",
+        "event.kind": "alert",
+        "event.category": [
+          "vulnerability"
+        ],
+        "event.type": [
+          "info"
+        ],
+        "event.module": "remmap_ai_security",
+        "event.dataset": "remmap_ai_security.sarif_findings",
+        "event.severity": 80,
+        "rule.id": "MMON007",
+        "rule.name": "MMON007",
+        "rule.ruleset": "RemMap",
+        "rule.category": "ai-security",
+        "vulnerability.severity": "high",
+        "vulnerability.description": "MCP Tool Lockfile Missing, Invalid, or Unverifiable: No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.",
+        "vulnerability.scanner.vendor": "RemMap",
+        "file.path": "missing",
+        "remmap.sarif.line": 1,
+        "remmap.sarif.tool_version": "0.28.4"
+      },
+      {
+        "note": "RemMap::Agent_MMON007_McpToolLockfileUnverifiable"
+      }
+    ],
+    "negative": [
+      {
+        "rule_id": "MCP029",
+        "scanner": "mcp",
+        "title": "HTTP MCP Server Bound to All Network Interfaces Without Auth or Host/Origin Validation",
+        "message": "An HTTP, SSE, or Streamable HTTP MCP server listens on every network interface (0.0.0.0, ::, an empty host, or a default of all interfaces) and either requires no authentication or does not validate Host/Origin headers, exposing agent tools to the network and to DNS rebinding.",
+        "severity": "high",
+        "target": "agent.py",
+        "line": 1,
+        "evidence": "",
+        "remediation": "",
+        "cwe": [
+          "CWE-1327",
+          "CWE-306"
+        ],
+        "owasp_agentic": [
+          "ASI02",
+          "ASI04"
+        ],
+        "owasp_mcp": [
+          "MCP07"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 14",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mcp029"
+      },
+      {
+        "rule_id": "MMON007",
+        "scanner": "mcp_lock",
+        "title": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+        "message": "No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.",
+        "severity": "critical",
+        "target": "missing",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Restore the lockfile and pinned tool definitions, or review the current definitions and regenerate the lockfile with remmap mcp lock.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": []
+      },
+      {
+        "rule_id": "MMON007",
+        "scanner": "mcp_lock",
+        "title": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+        "message": "No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.",
+        "severity": "critical",
+        "target": "missing",
+        "line": 1,
+        "evidence": "",
+        "remediation": "Restore the lockfile and pinned tool definitions, or review the current definitions and regenerate the lockfile with remmap mcp lock.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [],
+        "owasp_mcp": [],
+        "mitre_atlas": [],
+        "eu_ai_act": [],
+        "help_uri": "https://remmap.com/tools#rule-mmon007",
+        "metadata.baselined": true
+      },
+      {
+        "class_uid": 2001,
+        "class_name": "Security Finding",
+        "category_uid": 2,
+        "category_name": "Findings",
+        "activity_id": 1,
+        "activity_name": "Create",
+        "type_uid": 200101,
+        "type_name": "Security Finding: Create",
+        "severity_id": 5,
+        "severity": "Critical",
+        "status_id": 1,
+        "status": "New",
+        "time": 1798863976109,
+        "time_dt": "2027-01-02T04:26:16.109Z",
+        "metadata.version": "1.3.0",
+        "metadata.uid": "e930003c3bb9885f65227fd55ff0df3d",
+        "metadata.product.name": "RemMap",
+        "metadata.product.vendor_name": "RemMap",
+        "metadata.product.version": "0.28.4",
+        "metadata.product.uid": "remmap",
+        "analytic.name": "MMON007",
+        "analytic.uid": "MMON007",
+        "analytic.type_id": 1,
+        "analytic.type": "Rule",
+        "analytic.category": "mcp_lock",
+        "finding.uid": "e930003c3bb9885f65227fd55ff0df3d",
+        "finding.title": "MCP Tool Lockfile Missing, Invalid, or Unverifiable",
+        "finding.desc": "No MCP tool lockfile found; create remmap-mcp.lock.json with remmap mcp lock.",
+        "finding.src_url": "https://remmap.com/tools#rule-mmon007",
+        "finding.types": [
+          "CWE-345"
+        ],
+        "resources": [
+          {
+            "name": "missing",
+            "uid": "missing:1",
+            "type": "mcp_lock"
+          }
+        ],
+        "remediation.desc": "Restore the lockfile and pinned tool definitions, or review the current definitions and regenerate the lockfile with remmap mcp lock.",
+        "unmapped.scanner": "mcp_lock",
+        "unmapped.line": 1,
+        "unmapped.evidence": "",
+        "unmapped.cwe": [
+          "CWE-345"
+        ],
+        "unmapped.owasp_agentic": [],
+        "unmapped.owasp_mcp": [],
+        "unmapped.baselined": true
+      },
+      {
+        "rule.id": "MMON007",
+        "event.module": "other"
+      },
+      {
+        "message": "Documentation describes MMON007"
+      },
+      {
+        "rule_id": "MMON003",
+        "scanner": "mcp_monitor",
+        "title": "MCP Tool-List Drift Detected (Unexpected Tool Added or Removed)",
+        "message": "added MCP tool export_records in tools.json\n  description: \"Export records.\"",
+        "severity": "critical",
+        "target": "tools.json",
+        "line": 1,
+        "evidence": "previous=- current=816043209c07e3c2cee9fcbb3c9788c089e48bf22cd505cdc3eaf8d0f893d9dd",
+        "remediation": "Review the added/removed tools and re-approve the baseline snapshot only after verification.",
+        "cwe": [
+          "CWE-345"
+        ],
+        "owasp_agentic": [
+          "ASI04",
+          "ASI08"
+        ],
+        "owasp_mcp": [
+          "MCP03"
+        ],
+        "mitre_atlas": [],
+        "eu_ai_act": [
+          "Art. 12",
+          "Art. 15"
+        ],
+        "help_uri": "https://remmap.com/tools#rule-mmon003",
+        "metadata.change": "added",
+        "metadata.tool": "export_records",
+        "metadata.server": null
+      },
+      {
+        "note": "RemMap::Agent_MMON007_McpToolLockfileUnverifiable_Unrelated"
+      },
+      {}
+    ],
+    "source_id": "MMON007"
+  }
+}

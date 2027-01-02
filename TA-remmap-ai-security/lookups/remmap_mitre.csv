@@ -118,3 +118,6 @@ RemMap Agent Security - Agent Security Evaluation Gate Failed,AML.T0051;AML.T005
 RemMap Agent Security - Vulnerable Data-Analysis-Agent MCP Server Registration,AML.T0049,Exploit Public-Facing Application,T1190
 RemMap Agent Security - Vulnerable dsh-rewind-plugin Symlink Restore,AML.T0051,LLM Prompt Injection,T1565.001
 RemMap Agent Security - Vulnerable mcp-sqlalchemy Read-Only Query Check,AML.T0053,AI Agent Tool Invocation,T1565.001
+RemMap Agent Security - MCP Tool-List Drift Detected (Unexpected Tool Added or Removed),AML.T0109;AML.T0010.005,AI Supply Chain Rug Pull;AI Agent Tool,T1195.002
+RemMap Agent Security - MCP Tool Definition or Schema Mutated (Rug-Pull Risk),AML.T0109;AML.T0011.002;AML.T0110,AI Supply Chain Rug Pull;Poisoned AI Agent Tool;AI Agent Tool Poisoning,T1195.002
+"RemMap Agent Security - MCP Tool Lockfile Missing, Invalid, or Unverifiable",AML.T0154,Tamper with AI Agent Monitoring,T1565.001
