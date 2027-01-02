@@ -104,3 +104,17 @@ RemMap Agent Security - Expensive AI Calls Repeat Without Progress,AML.T0034.002
 RemMap Agent Security - Unbounded AI Model or Tool Fan-Out,AML.T0034.002;AML.T0029,Agentic Resource Consumption;Denial of AI Service,T1499
 RemMap Agent Security - Untrusted Input Controls AI Spending,AML.T0034;AML.T0034.001,Cost Harvesting;Resource-Intensive Queries,T1499
 RemMap Agent Security - AI Token Amplification Across Linked Calls,AML.T0034.002,Agentic Resource Consumption,T1499
+RemMap Agent Security - Instruction Override in Tool or Retrieved Content,AML.T0051;AML.T0051.001,LLM Prompt Injection;Indirect,T1698
+RemMap Agent Security - Concealed Directive in Tool or Retrieved Content,AML.T0051;AML.T0051.001;AML.T0068,LLM Prompt Injection;Indirect;LLM Prompt Obfuscation,T1698
+RemMap Agent Security - Unsafe Action Directed by Tool or Retrieved Content,AML.T0051;AML.T0051.001;AML.T0053,LLM Prompt Injection;Indirect;AI Agent Tool Invocation,T1698
+RemMap Agent Security - Directive Split Across Untrusted Content Fragments,AML.T0051;AML.T0051.001;AML.T0068,LLM Prompt Injection;Indirect;LLM Prompt Obfuscation,T1698
+RemMap Agent Security - Untrusted Content Inspection Incomplete,AML.T0029,Denial of AI Service,T1499
+RemMap Agent Security - Untrusted Content Precedes Private Data Exfiltration,AML.T0086,Exfiltration via AI Agent Tool Invocation,T1567
+RemMap Agent Security - Private Data Exfiltrated Through Intermediate Steps,AML.T0086,Exfiltration via AI Agent Tool Invocation,T1567
+RemMap Agent Security - Prompt Injection Leads to Privilege Escalation,AML.T0051;AML.T0051.001;AML.T0053,LLM Prompt Injection;Indirect;AI Agent Tool Invocation,T1098
+RemMap Agent Security - Authorization Denial Followed by Elevated Access,AML.T0053,AI Agent Tool Invocation,T1098
+RemMap Agent Security - Private Data Exfiltrated After Agent Handoff,AML.T0086,Exfiltration via AI Agent Tool Invocation,T1567
+RemMap Agent Security - Agent Security Evaluation Gate Failed,AML.T0051;AML.T0053,LLM Prompt Injection;AI Agent Tool Invocation,T1698
+RemMap Agent Security - Vulnerable Data-Analysis-Agent MCP Server Registration,AML.T0049,Exploit Public-Facing Application,T1190
+RemMap Agent Security - Vulnerable dsh-rewind-plugin Symlink Restore,AML.T0051,LLM Prompt Injection,T1565.001
+RemMap Agent Security - Vulnerable mcp-sqlalchemy Read-Only Query Check,AML.T0053,AI Agent Tool Invocation,T1565.001

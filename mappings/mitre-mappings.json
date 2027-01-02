@@ -2492,6 +2492,308 @@
           "url": "https://attack.mitre.org/techniques/T1499/"
         }
       ]
+    },
+    {
+      "detection": "RemMap Agent Security - Instruction Override in Tool or Retrieved Content",
+      "title": "RemMap Agent Security - Instruction Override in Tool or Retrieved Content",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051"
+        },
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1698",
+          "name": "Indirect Prompt Injection",
+          "url": "https://attack.mitre.org/techniques/T1698/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Concealed Directive in Tool or Retrieved Content",
+      "title": "RemMap Agent Security - Concealed Directive in Tool or Retrieved Content",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051"
+        },
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        },
+        {
+          "id": "AML.T0068",
+          "name": "LLM Prompt Obfuscation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0068"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1698",
+          "name": "Indirect Prompt Injection",
+          "url": "https://attack.mitre.org/techniques/T1698/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Unsafe Action Directed by Tool or Retrieved Content",
+      "title": "RemMap Agent Security - Unsafe Action Directed by Tool or Retrieved Content",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051"
+        },
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1698",
+          "name": "Indirect Prompt Injection",
+          "url": "https://attack.mitre.org/techniques/T1698/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Directive Split Across Untrusted Content Fragments",
+      "title": "RemMap Agent Security - Directive Split Across Untrusted Content Fragments",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051"
+        },
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        },
+        {
+          "id": "AML.T0068",
+          "name": "LLM Prompt Obfuscation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0068"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1698",
+          "name": "Indirect Prompt Injection",
+          "url": "https://attack.mitre.org/techniques/T1698/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Untrusted Content Inspection Incomplete",
+      "title": "RemMap Agent Security - Untrusted Content Inspection Incomplete",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0029",
+          "name": "Denial of AI Service",
+          "url": "https://atlas.mitre.org/techniques/AML.T0029"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1499",
+          "name": "Endpoint Denial of Service",
+          "url": "https://attack.mitre.org/techniques/T1499/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Untrusted Content Precedes Private Data Exfiltration",
+      "title": "RemMap Agent Security - Untrusted Content Precedes Private Data Exfiltration",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0086",
+          "name": "Exfiltration via AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0086"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Private Data Exfiltrated Through Intermediate Steps",
+      "title": "RemMap Agent Security - Private Data Exfiltrated Through Intermediate Steps",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0086",
+          "name": "Exfiltration via AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0086"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Prompt Injection Leads to Privilege Escalation",
+      "title": "RemMap Agent Security - Prompt Injection Leads to Privilege Escalation",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051"
+        },
+        {
+          "id": "AML.T0051.001",
+          "name": "Indirect",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051.001"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Authorization Denial Followed by Elevated Access",
+      "title": "RemMap Agent Security - Authorization Denial Followed by Elevated Access",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1098",
+          "name": "Account Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1098/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Private Data Exfiltrated After Agent Handoff",
+      "title": "RemMap Agent Security - Private Data Exfiltrated After Agent Handoff",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0086",
+          "name": "Exfiltration via AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0086"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1567",
+          "name": "Exfiltration Over Web Service",
+          "url": "https://attack.mitre.org/techniques/T1567/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Agent Security Evaluation Gate Failed",
+      "title": "RemMap Agent Security - Agent Security Evaluation Gate Failed",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051"
+        },
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1698",
+          "name": "Indirect Prompt Injection",
+          "url": "https://attack.mitre.org/techniques/T1698/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Vulnerable Data-Analysis-Agent MCP Server Registration",
+      "title": "RemMap Agent Security - Vulnerable Data-Analysis-Agent MCP Server Registration",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0049",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://atlas.mitre.org/techniques/AML.T0049"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "url": "https://attack.mitre.org/techniques/T1190/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Vulnerable dsh-rewind-plugin Symlink Restore",
+      "title": "RemMap Agent Security - Vulnerable dsh-rewind-plugin Symlink Restore",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0051",
+          "name": "LLM Prompt Injection",
+          "url": "https://atlas.mitre.org/techniques/AML.T0051"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1565/001/"
+        }
+      ]
+    },
+    {
+      "detection": "RemMap Agent Security - Vulnerable mcp-sqlalchemy Read-Only Query Check",
+      "title": "RemMap Agent Security - Vulnerable mcp-sqlalchemy Read-Only Query Check",
+      "mitre_atlas": [
+        {
+          "id": "AML.T0053",
+          "name": "AI Agent Tool Invocation",
+          "url": "https://atlas.mitre.org/techniques/AML.T0053"
+        }
+      ],
+      "mitre_attack": [
+        {
+          "id": "T1565.001",
+          "name": "Stored Data Manipulation",
+          "url": "https://attack.mitre.org/techniques/T1565/001/"
+        }
+      ]
     }
   ]
 }
